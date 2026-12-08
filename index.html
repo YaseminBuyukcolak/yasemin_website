@@ -446,6 +446,7 @@ const hero=$('hero'),links=$('links'),mb=$('mb');
 const views=[...document.querySelectorAll('.view')];
 
 /* tabs */
+const closeMenu=()=>{links.classList.remove('open');mb.setAttribute('aria-expanded','false');};
 const show=()=>{
   let h=location.hash.slice(1)||'home',post=null;
   if(h.startsWith('blog-')){post=document.getElementById('post-'+h.slice(5));h='blog';}
@@ -453,12 +454,15 @@ const show=()=>{
   views.forEach(v=>v.classList.toggle('on',v.id==='v-'+h));
   links.querySelectorAll('a').forEach(a=>a.getAttribute('href')==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   hero.classList.toggle('small',h!=='home');
-  links.classList.remove('open');mb.setAttribute('aria-expanded','false');
+  closeMenu();
   window.scrollTo(0,0);
   if(post){post.scrollIntoView();window.scrollBy(0,-70);}
 };
 window.addEventListener('hashchange',show);
 mb.addEventListener('click',()=>{const o=links.classList.toggle('open');mb.setAttribute('aria-expanded',o);});
+links.addEventListener('click',e=>{
+  if(e.target.closest('a')?.hash===location.hash)closeMenu();
+});
 
 /* language */
 const be=$('l-en'),bt=$('l-tr');
