@@ -214,10 +214,30 @@ h3{font-size:27px;margin:36px 0 10px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px;padding:0;list-style:none}
 .chips li{border:1px solid var(--rule);border-radius:20px;padding:6px 14px;font-size:15px;font-weight:500}
 .themes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.theme{background:var(--tint);border-radius:16px;padding:22px}
-.theme svg{width:84px;height:48px;display:block;margin-bottom:10px}
-.theme h4{font:400 25px/1.1 "Instrument Serif",Georgia,serif;margin:0 0 6px}
-.theme p{margin:0;color:var(--soft);font-size:15.5px}
+.theme{display:grid;align-content:start;gap:10px;background:var(--tint);border:1px solid var(--rule);border-radius:18px;padding:clamp(14px,2vw,22px)}
+.theme h4{font:400 27px/1.1 "Instrument Serif",Georgia,serif;margin:0}
+.theme p{margin:0;color:var(--ink);font-size:15.5px}
+.theme figure{margin:0}
+.theme-diagram{
+  --diagram-amber:#ffd279;--diagram-rose:#ff87a8;--diagram-mint:#96dfc9;--diagram-edge:#b99fb5;
+  background:radial-gradient(ellipse at 78% 13%,#58304c,transparent 68%),#2a1528;
+  color:#f8e8ef;border-radius:12px;overflow:hidden
+}
+.theme-diagram svg{display:block;width:100%;height:auto}
+.theme-diagram text{fill:currentColor;font:500 14px Figtree,system-ui,sans-serif}
+.theme-diagram .edge{fill:none;stroke:var(--diagram-edge);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.theme-diagram .guide{fill:none;stroke:#b99fb559;stroke-width:1}
+.theme-diagram .muted{opacity:.42}
+.theme-diagram .mark{stroke-width:3.6}
+.theme-diagram .amber{stroke:var(--diagram-amber)}
+.theme-diagram .rose{stroke:var(--diagram-rose)}
+.theme-diagram .mint{stroke:var(--diagram-mint)}
+.theme-diagram .node{fill:#2a1528;stroke:#f8e8ef;stroke-width:1.8}
+.theme-diagram .selected{fill:var(--diagram-amber);stroke:var(--diagram-amber)}
+.theme-diagram .removed{fill:#8b7088;stroke:#c6adc3}
+.theme-diagram .retained{fill:var(--diagram-mint);stroke:var(--diagram-mint)}
+.theme-diagram .region{fill:#ffd2791f;stroke:#ffd27999;stroke-dasharray:4 4}
+.theme figcaption{margin-top:7px;color:var(--soft);font-size:14px;line-height:1.42}
 .co{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:0 36px;border-top:1px solid var(--rule)}
 .co li{padding:13px 0;border-bottom:1px solid var(--rule)}
 .co b{font-weight:600;display:block}.co b span{display:inline}.co b a{color:var(--ink)}
@@ -241,38 +261,120 @@ h3{font-size:27px;margin:36px 0 10px}
     <li><span lang="en">Domination</span><span lang="tr">Baskınlık</span></li>
     <li><span lang="en">Computational complexity</span><span lang="tr">Hesaplama karmaşıklığı</span></li>
   </ul>
-  <h3><span lang="en">Some things I have been thinking about lately</span><span lang="tr">Son zamanlarda üzerine düşündüğüm bazı konular</span></h3>
-  <p class="sub"><span lang="en">A snapshot, not a boundary. These change as good problems come along.</span><span lang="tr">Bir sınır değil, anlık bir görüntü. İyi problemler geldikçe değişir.</span></p>
+  <h3><span lang="en">Current research themes</span><span lang="tr">Üzerinde çalıştığım konular</span></h3>
   <div class="themes">
     <div class="theme">
-      <svg viewBox="0 0 84 48" aria-hidden="true"><g stroke-width="3.2" stroke-linecap="round"><path d="M8 10 24 38" stroke="#ff7a59"/><path d="M24 38 42 10" stroke="#ffc145"/><path d="M42 10 60 38" stroke="#ff5d8f"/><path d="M60 38 76 10" stroke="#ff7a59"/></g><g fill="var(--tint)" stroke="var(--ink)" stroke-width="2"><circle cx="8" cy="10" r="4.5"/><circle cx="24" cy="38" r="4.5"/><circle cx="42" cy="10" r="4.5"/><circle cx="60" cy="38" r="4.5"/><circle cx="76" cy="10" r="4.5"/></g></svg>
-      <h4><span lang="en">Paths in edge-coloured graphs</span><span lang="tr">Kenar-boyalı çizgelerde yollar</span></h4>
-      <p><span lang="en">When a colouring forces a Hamiltonian path whose consecutive edges always differ in colour.</span><span lang="tr">Bir boyamanın, ardışık kenarları hep farklı renkte olan bir Hamilton yolunu ne zaman zorladığı.</span></p>
+      <h4><span lang="en">Properly coloured Hamiltonian paths</span><span lang="tr">Düzgün renklendirilmiş Hamilton yolları</span></h4>
+      <figure>
+        <div class="theme-diagram">
+          <svg viewBox="0 0 360 174" aria-hidden="true">
+            <rect class="guide" x="63" y="20" width="44" height="130" rx="22"/>
+            <rect class="guide" x="253" y="20" width="44" height="130" rx="22"/>
+            <path class="edge rose muted" d="M85 38L275 85M85 85L275 132"/>
+            <path class="edge amber muted" d="M85 38L275 132M85 132L275 38"/>
+            <path class="edge amber mark" d="M85 38H275M85 85H275M85 132H275"/>
+            <path class="edge rose mark" d="M275 38L85 85M275 85L85 132"/>
+            <g class="node">
+              <circle cx="85" cy="38" r="6"/><circle cx="85" cy="85" r="6"/><circle cx="85" cy="132" r="6"/>
+              <circle cx="275" cy="38" r="6"/><circle cx="275" cy="85" r="6"/><circle cx="275" cy="132" r="6"/>
+            </g>
+            <g text-anchor="end"><text x="52" y="43">u₁</text><text x="52" y="90">u₂</text><text x="52" y="137">u₃</text></g>
+            <text x="308" y="43">v₁</text><text x="308" y="90">v₂</text><text x="308" y="137">v₃</text>
+            <text x="180" y="156" text-anchor="middle">K₃,₃</text>
+          </svg>
+        </div>
+        <figcaption><span lang="en">The highlighted path in K₃,₃ visits all six vertices and alternates between two edge colours.</span><span lang="tr">K₃,₃ çizgesinde vurgulanan yol, iki kenar rengi arasında dönüşümlü ilerleyerek altı köşenin tamamına uğrar.</span></figcaption>
+      </figure>
+      <p><span lang="en">A properly coloured Hamiltonian path visits every vertex exactly once, with different colours on consecutive edges. I study structural conditions that guarantee such a path in edge-coloured complete bipartite graphs and algorithms that construct one. Colour patterns on 4-cycles provide one way to obtain these conditions.</span><span lang="tr">Düzgün renklendirilmiş bir Hamilton yolu her köşeye tam bir kez uğrar ve ardışık kenarları farklı renktedir. Kenar renkli tam iki parçalı çizgelerde böyle bir yolun varlığını garanti eden yapısal koşulları ve yolu kuran algoritmaları inceliyorum. Dört köşeli devirlerdeki renk örüntüleri bu koşulları elde etmenin bir yoludur.</span></p>
     </div>
     <div class="theme">
-      <svg viewBox="0 0 84 48" aria-hidden="true"><g stroke="var(--rule)" stroke-width="2"><path d="M12 10 40 38M40 10 68 38M40 10 12 38"/></g><g stroke="#ff5d8f" stroke-width="3.2" stroke-linecap="round"><path d="M12 10V38M40 10V38M68 10V38"/></g><g fill="var(--tint)" stroke="var(--ink)" stroke-width="2"><circle cx="12" cy="10" r="4.5"/><circle cx="40" cy="10" r="4.5"/><circle cx="68" cy="10" r="4.5"/><circle cx="12" cy="38" r="4.5"/><circle cx="40" cy="38" r="4.5"/><circle cx="68" cy="38" r="4.5"/></g></svg>
-      <h4><span lang="en">Matchings that cannot go wrong</span><span lang="tr">Yanlış gidemeyen eşlemeler</span></h4>
-      <p><span lang="en">Graphs where every maximal matching, or induced matching, has the same size.</span><span lang="tr">Her maksimal eşlemenin ya da indüklenmiş eşlemenin aynı boyda olduğu çizgeler.</span></p>
+      <h4><span lang="en">Matchings and induced matchings</span><span lang="tr">Eşlemeler ve indüklenmiş eşlemeler</span></h4>
+      <figure>
+        <div class="theme-diagram">
+          <svg viewBox="0 0 360 174" aria-hidden="true">
+            <path class="guide" d="M174 24V150"/>
+            <path class="edge" d="M24 79L56 57 86 79 116 57 148 79"/>
+            <path class="edge amber mark" d="M24 79L56 57M116 57L148 79"/>
+            <g class="node">
+              <circle cx="24" cy="79" r="5"/><circle cx="56" cy="57" r="5"/><circle cx="86" cy="79" r="5"/>
+              <circle cx="116" cy="57" r="5"/><circle cx="148" cy="79" r="5"/>
+            </g>
+            <path class="edge" d="M256 25L298 49V97L256 121 214 97V49Z"/>
+            <path class="edge mint mark" d="M256 25L298 49M256 121L214 97"/>
+            <g class="node">
+              <circle cx="256" cy="25" r="5"/><circle cx="298" cy="49" r="5"/><circle cx="298" cy="97" r="5"/>
+              <circle cx="256" cy="121" r="5"/><circle cx="214" cy="97" r="5"/><circle cx="214" cy="49" r="5"/>
+            </g>
+            <g text-anchor="middle"><text x="86" y="151">P₅ · |M| = 2</text><text x="256" y="151">C₆ · |I| = 2</text></g>
+          </svg>
+        </div>
+        <figcaption><span lang="en">Every maximal matching in P₅ has size two. Every maximal induced matching in C₆ also has size two.</span><span lang="tr">P₅’te her maksimal eşleme iki kenarlıdır. C₆’da her maksimal indüklenmiş eşleme de iki kenarlıdır.</span></figcaption>
+      </figure>
+      <p><span lang="en">A graph is equimatchable if all its inclusion-maximal matchings have the same size. For a well-indumatched graph the same condition applies to induced matchings, where no edge joins endpoints of distinct chosen edges. I study structural characterisations of these properties, including equimatchable bipartite graphs and well-indumatched pseudoforests.</span><span lang="tr">İçerme bakımından maksimal tüm eşlemeleri aynı büyüklükte olan çizgelere <i>equimatchable</i> denir. Aynı koşul indüklenmiş eşlemeler için geçerliyse çizge <i>well-indumatched</i> olarak adlandırılır. İndüklenmiş eşlemede seçili farklı kenarların uçları arasında bir kenar bulunmaz. Bu özellikleri iki parçalı çizgelerde ve her bileşeni en çok bir devir içeren çizgelerde inceliyorum.</span></p>
     </div>
     <div class="theme">
-      <svg viewBox="0 0 84 48" aria-hidden="true"><g stroke="var(--soft)" stroke-width="2"><path d="M42 24 12 10M42 24 12 38M42 24 72 10M42 24 72 38M12 10V38M72 10V38"/></g><g fill="var(--tint)" stroke="var(--ink)" stroke-width="2"><circle cx="12" cy="10" r="4.5"/><circle cx="12" cy="38" r="4.5"/><circle cx="72" cy="10" r="4.5"/><circle cx="72" cy="38" r="4.5"/></g><circle cx="42" cy="24" r="7" fill="#ffc145" stroke="var(--ink)" stroke-width="2"/></svg>
-      <h4><span lang="en">Domination and colouring</span><span lang="tr">Baskınlık ve boyama</span></h4>
-      <p><span lang="en">Vertex–edge domination and conflict-free colourings, with fast algorithms on structured graph classes.</span><span lang="tr">Köşe–kenar baskınlığı ve çakışmasız boyamalar; yapılı çizge sınıflarında hızlı algoritmalar.</span></p>
+      <h4><span lang="en">Domination and conflict-free colouring</span><span lang="tr">Baskınlık ve çatışmasız renklendirme</span></h4>
+      <figure>
+        <div class="theme-diagram">
+          <svg viewBox="0 0 360 174" aria-hidden="true">
+            <rect class="region" x="100" y="38" width="160" height="94" rx="28"/>
+            <path class="edge amber mark" d="M58 100L118 68M242 68L302 100"/>
+            <path class="edge" d="M118 68L180 100 242 68"/>
+            <g class="node">
+              <circle cx="58" cy="100" r="6"/><circle cx="118" cy="68" r="6"/>
+              <circle class="selected" cx="180" cy="100" r="7"/>
+              <circle cx="242" cy="68" r="6"/><circle cx="302" cy="100" r="6"/>
+            </g>
+            <g text-anchor="middle">
+              <text x="58" y="126">x</text><text x="118" y="56">u</text><text x="180" y="122">s</text>
+              <text x="242" y="56">v</text><text x="302" y="126">y</text>
+              <text x="180" y="25">N[S]</text><text x="180" y="154">S = {s}</text>
+            </g>
+          </svg>
+        </div>
+        <figcaption><span lang="en">The highlighted outer edges are dominated through u and v, which belong to the closed neighbourhood N[S].</span><span lang="tr">Vurgulanan dış kenarlar, kapalı komşuluk N[S] içindeki u ve v köşeleri üzerinden baskılanır.</span></figcaption>
+      </figure>
+      <p><span lang="en">A set S is vertex–edge dominating if every edge has an endpoint in the closed neighbourhood N[S]. In partial conflict-free open-neighbourhood colouring, each vertex has a colour that occurs exactly once among its neighbours, and some vertices may remain uncoloured. I study structural bounds and algorithms for these problems, including on convex bipartite graphs.</span><span lang="tr">Her kenarın en az bir ucu kapalı komşuluk N[S] içindeyse S bir köşe–kenar baskın kümedir. Kısmi çatışmasız açık komşuluk renklendirmesinde her köşenin komşuları arasında tam bir kez görünen bir renk bulunur. Bazı köşeler renksiz kalabilir. Konveks iki parçalı çizgeler de dahil olmak üzere çeşitli çizge sınıflarında bu problemler için sınırlar ve algoritmalar inceliyorum.</span></p>
     </div>
     <div class="theme">
-      <svg viewBox="0 0 84 48" aria-hidden="true"><g fill="none" stroke="#ff7a59" stroke-width="3.2" stroke-linejoin="round"><path d="M14 24 28 8H56L70 24 56 40H28Z"/></g><g fill="var(--tint)" stroke="var(--ink)" stroke-width="2"><circle cx="14" cy="24" r="4.5"/><circle cx="28" cy="8" r="4.5"/><circle cx="56" cy="8" r="4.5"/><circle cx="70" cy="24" r="4.5"/><circle cx="56" cy="40" r="4.5"/><circle cx="28" cy="40" r="4.5"/></g></svg>
-      <h4><span lang="en">Cycles and networks</span><span lang="tr">Devirler ve ağlar</span></h4>
-      <p><span lang="en">Hamiltonicity conditions, cycle covers with reload costs, and isolation in cubic graphs.</span><span lang="tr">Hamiltonluk koşulları, yeniden yükleme maliyetli devir örtüleri ve kübik çizgelerde yalıtım.</span></p>
+      <h4><span lang="en">Isolation and cycle covers</span><span lang="tr">Yalıtım ve devir örtüleri</span></h4>
+      <figure>
+        <div class="theme-diagram">
+          <svg viewBox="0 0 360 174" aria-hidden="true">
+            <path class="edge muted" d="M49 56H137V135H49ZM85 23H173V102H85ZM49 56L85 23M137 56L173 23M49 135L85 102"/>
+            <path class="edge amber mark" d="M49 56L85 23"/>
+            <path class="edge mint mark" d="M137 135L173 102"/>
+            <g class="node">
+              <circle class="selected" cx="49" cy="56" r="6"/><circle class="selected" cx="85" cy="23" r="6"/>
+              <circle class="removed" cx="137" cy="56" r="5"/><circle class="removed" cx="49" cy="135" r="5"/>
+              <circle class="removed" cx="173" cy="23" r="5"/><circle class="removed" cx="85" cy="102" r="5"/>
+              <circle class="retained" cx="137" cy="135" r="6"/><circle class="retained" cx="173" cy="102" r="6"/>
+            </g>
+            <path class="guide" d="M204 37V137"/>
+            <circle class="node selected" cx="225" cy="55" r="4"/>
+            <circle class="node removed" cx="225" cy="84" r="4"/>
+            <circle class="node retained" cx="225" cy="113" r="4"/>
+            <text x="238" y="60">S</text><text x="238" y="89">N[S] ∖ S</text><text x="238" y="118">Q₃ − N[S]</text>
+            <text x="93" y="155" text-anchor="middle">Q₃</text>
+          </svg>
+        </div>
+        <figcaption><span lang="en">In the cube Q₃, removing the closed neighbourhood of two adjacent vertices leaves just one edge.</span><span lang="tr">Küp çizgesi Q₃’te iki komşu köşenin kapalı komşuluğu çıkarılınca geriye tek bir kenar kalır.</span></figcaption>
+      </figure>
+      <p><span lang="en">A K<sub>1,2</sub>-isolating set S leaves a graph of maximum degree at most one after deleting N[S]. I study this parameter in triangle-free cubic graphs. In work on cycle covers, I look for disjoint cycles covering all vertices at minimum total cost, where each transition between consecutive edge colours carries a cost.</span><span lang="tr">S bir K<sub>1,2</sub>-yalıtan kümeyse N[S] silindikten sonra kalan çizgenin en büyük derecesi en çok birdir. Bu parametreyi üçgensiz kübik çizgelerde inceliyorum. Devir örtüleri üzerine çalışırken tüm köşeleri örten ve ardışık kenar renkleri arasındaki geçişlerin toplam maliyetini en aza indiren ayrık devirler arıyorum.</span></p>
     </div>
   </div>
   <h3><span lang="en">Collaborators and colleagues</span><span lang="tr">Birlikte çalıştığım meslektaşlar</span></h3>
   <ul class="co">
-    <li><b><a href="http://bilmuh.gtu.edu.tr/~dgozupek/">Prof. Dr. Didem Gözüpek</a></b><span><span lang="en">Computer Engineering, Gebze Technical University</span><span lang="tr">Bilgisayar Mühendisliği, Gebze Teknik Üniversitesi</span></span></li>
-    <li><b><a href="https://www.gtu.edu.tr/en/personel/1040/21919/display.aspx">Prof. Dr. Sibel Özkan</a></b><span><span lang="en">Mathematics, Gebze Technical University</span><span lang="tr">Matematik, Gebze Teknik Üniversitesi</span></span></li>
-    <li><b><a href="https://kkuenzel.domains.trincoll.edu/?p=8"><span lang="en">Assoc. Prof. Dr.</span><span lang="tr">Doç. Dr.</span> Kirsti Kuenzel</a></b><span><span lang="en">Mathematics, Trinity College, Hartford, USA</span><span lang="tr">Matematik, Trinity College, Hartford, ABD</span></span></li>
-    <li><b>Fatih Yetgin</b><span><span lang="en">Mathematics, Gebze Technical University</span><span lang="tr">Matematik, Gebze Teknik Üniversitesi</span></span></li>
-    <li><b><span lang="en">Assoc. Prof. Dr.</span><span lang="tr">Doç. Dr.</span> Gülnaz Boruzanlı Ekinci</b><span><span lang="en">Mathematics, Ege University</span><span lang="tr">Matematik, Ege Üniversitesi</span></span></li>
-    <li><b><span lang="en">Assoc. Prof. Dr.</span><span lang="tr">Doç. Dr.</span> Canan Çiftçi</b><span><span lang="en">Ordu University</span><span lang="tr">Ordu Üniversitesi</span></span></li>
+    <li><b><a href="https://www.gtu.edu.tr/en/personel/1040/887900896/display.aspx">Prof. Dr. Didem Gözüpek</a></b><span><span lang="en">Computer Engineering, Gebze Technical University</span><span lang="tr">Bilgisayar Mühendisliği, Gebze Teknik Üniversitesi</span></span></li>
+    <li><b><a href="https://www.gtu.edu.tr/en/personel/573/21919/display.aspx">Prof. Dr. Sibel Özkan</a></b><span><span lang="en">Mathematics, Gebze Technical University</span><span lang="tr">Matematik, Gebze Teknik Üniversitesi</span></span></li>
+    <li><b><a href="https://internet3.trincoll.edu/facProfiles/Default.aspx?fid=1480039"><span lang="en">Assoc. Prof. Dr.</span><span lang="tr">Doç. Dr.</span> Kirsti Kuenzel</a></b><span><span lang="en">Mathematics, Trinity College, Hartford, USA</span><span lang="tr">Matematik, Trinity College, Hartford, ABD</span></span></li>
+    <li><b><a href="https://www.gtu.edu.tr/personel/573/172192003/display.aspx">Dr. Fatih Yetgin</a></b><span><span lang="en">Mathematics, Gebze Technical University</span><span lang="tr">Matematik, Gebze Teknik Üniversitesi</span></span></li>
+    <li><b><a href="https://unisis.ege.edu.tr/researcher=gulnaz.boruzanli"><span lang="en">Assoc. Prof. Dr.</span><span lang="tr">Doç. Dr.</span> Gülnaz Boruzanlı Ekinci</a></b><span><span lang="en">Mathematics, Ege University</span><span lang="tr">Matematik, Ege Üniversitesi</span></span></li>
+  </ul>
+  <h3><span lang="en">Students</span><span lang="tr">Öğrenciler</span></h3>
+  <ul class="co">
+    <li><b>Hatice Şanlı Ağbaht</b><span><span lang="en">Master’s student, Ege University</span><span lang="tr">Yüksek lisans öğrencisi, Ege Üniversitesi</span></span></li>
+    <li><b>Bahtınur Şener</b><span><span lang="en">Master’s student, Ege University</span><span lang="tr">Yüksek lisans öğrencisi, Ege Üniversitesi</span></span></li>
   </ul>
   <div class="open"><p><span lang="en"><strong>Open to new directions.</strong> If you work on something nearby, or on something far away that might meet graphs in the middle, I would enjoy hearing about it. <a href="#contact">Write to me</a>.</span><span lang="tr"><strong>Yeni yönlere açığım.</strong> Yakın bir konuda ya da çizgelerle ortada buluşabilecek uzak bir konuda çalışıyorsanız dinlemekten keyif alırım. <a href="#contact">Bana yazın</a>.</span></p></div>
 </div></section>
@@ -302,15 +404,21 @@ h3{font-size:27px;margin:36px 0 10px}
   <div data-k="art">
     <h3><span lang="en">Articles</span><span lang="tr">Makaleler</span></h3>
     <ol class="list">
-      <li><span class="y">2026</span><div><b>Girth bounds for well-ve-covered graphs</b><span class="a">Y. Büyükçolak, K. Kuenzel</span><span class="v"><a href="https://arxiv.org/abs/2612.08962">arXiv:2612.08962</a><span class="tag"><span lang="en">submitted</span><span lang="tr">değerlendirmede</span></span></span></div></li>
-      <li><span class="y">2026</span><div><b>K<sub>1,2</sub>-isolation in triangle-free cubic graphs</b><span class="a">Y. Büyükçolak, F. Yetgin</span><span class="v"><a href="https://arxiv.org/abs/2611.39474">arXiv:2611.39474</a><span class="tag"><span lang="en">submitted</span><span lang="tr">değerlendirmede</span></span></span></div></li>
+      <li><span class="y">2026</span><div><b>Girth bounds for well-ve-covered graphs</b><span class="a">Y. Büyükçolak, K. Kuenzel</span><span class="v"><a href="https://arxiv.org/abs/2612.08962">arXiv:2612.08962</a><span class="tag"><span lang="en">submitted</span><span lang="tr">değerlendirmede</span></span></span>
+        <span class="funding"><span lang="en">Funding</span><span lang="tr">Destek</span> · <a href="#project-126F284">TÜBİTAK 3501 · 126F284</a></span>
+      </div></li>
+      <li><span class="y">2026</span><div><b>K<sub>1,2</sub>-isolation in triangle-free cubic graphs</b><span class="a">Y. Büyükçolak, F. Yetgin</span><span class="v"><a href="https://arxiv.org/abs/2611.39474">arXiv:2611.39474</a><span class="tag"><span lang="en">submitted</span><span lang="tr">değerlendirmede</span></span></span>
+        <span class="funding"><span lang="en">Funding</span><span lang="tr">Destek</span> · <a href="#project-126F284">TÜBİTAK 3501 · 126F284</a></span>
+      </div></li>
       <li><span class="y">2026</span><div><b>Properly colored Hamiltonian paths in edge-colored complete bipartite graphs</b><span class="a">Y. Büyükçolak, F. Yetgin</span><span class="v"><a href="https://arxiv.org/abs/2611.38955">arXiv:2611.38955</a><span class="tag"><span lang="en">submitted</span><span lang="tr">değerlendirmede</span></span></span>
         <span class="funding"><span lang="en">Funding</span><span lang="tr">Destek</span> · <a href="#project-124F435">TÜBİTAK 1002 · 124F435</a></span>
       </div></li>
       <li><span class="y">2026</span><div><b>Properly colored Hamiltonian paths in edge-colored complete bipartite graphs without monochromatic and semi-monochromatic C<sub>4</sub></b><span class="a">Y. Büyükçolak, F. Yetgin</span><span class="v"><em>Discrete Applied Mathematics</em> 393, 73–81 · <a href="https://doi.org/10.1016/j.dam.2026.06.014">doi:10.1016/j.dam.2026.06.014</a></span>
         <span class="funding"><span lang="en">Funding</span><span lang="tr">Destek</span> · <a href="#project-124F435">TÜBİTAK 1002 · 124F435</a></span>
       </div></li>
-      <li><span class="y">2026</span><div><b>Well-ve-dominated graphs</b><span class="a">Y. Büyükçolak</span><span class="v"><a href="https://arxiv.org/abs/2512.12231">arXiv:2512.12231</a><span class="tag"><span lang="en">submitted</span><span lang="tr">değerlendirmede</span></span></span></div></li>
+      <li><span class="y">2026</span><div><b>Well-ve-dominated graphs</b><span class="a">Y. Büyükçolak</span><span class="v"><a href="https://arxiv.org/abs/2512.12231v2">arXiv:2512.12231</a><span class="tag"><span lang="en">submitted</span><span lang="tr">değerlendirmede</span></span></span>
+        <span class="funding"><span lang="en">Funding</span><span lang="tr">Destek</span> · <a href="#project-126F284">TÜBİTAK 3501 · 126F284</a></span>
+      </div></li>
       <li><span class="y">2026</span><div><b>Properly colored Hamiltonian paths in 2-edge-colored complete bipartite graphs</b><span class="a">Y. Büyükçolak</span><span class="v"><em>Hacettepe Journal of Mathematics and Statistics</em> · <a href="https://doi.org/10.15672/hujms.1797958">doi:10.15672/hujms.1797958</a><span class="tag"><span lang="en">accepted</span><span lang="tr">kabul edildi</span></span></span>
         <span class="funding"><span lang="en">Funding</span><span lang="tr">Destek</span> · <a href="#project-124F435">TÜBİTAK 1002 · 124F435</a></span>
       </div></li>
@@ -333,7 +441,10 @@ h3{font-size:27px;margin:36px 0 10px}
   <div data-k="talk">
     <h3><span lang="en">Conference talks</span><span lang="tr">Konferans bildirileri</span></h3>
     <ol class="list">
-      <li><span class="y">2025</span><div><b>Properly colored Hamiltonian paths in 2-edge-colored complete bipartite graphs</b><span class="v">International Conference on Mathematics and Computers with Applications (MCWA), İstanbul</span></div></li>
+      <li><span class="y">2025</span><div>
+        <b>Properly colored Hamiltonian paths in 2-edge-colored complete bipartite graphs</b>
+        <span class="v">International Conference on Mathematics and Computers with Applications (MCWA) · <span lang="en">16–18 July 2025, Marmara University, Istanbul · Online presentation</span><span lang="tr">16–18 Temmuz 2025, Marmara Üniversitesi, İstanbul · Çevrimiçi sunum</span> · <a href="https://drive.google.com/file/d/1CeKrn6SpfCN8onKMkfjxlCjOeefc1-x_/view?usp=sharing#page=322"><span lang="en">Abstract book, p. 306</span><span lang="tr">Özet kitabı, s. 306</span></a></span>
+      </div></li>
       <li><span class="y">2025</span><div>
         <b>Kenar renkli iki parçalı tam çizgelerde bazı özel koşullar altında düzgün renklendirilmiş Hamilton yolu bulma</b>
         <span class="a">F. Yetgin, Y. Büyükçolak</span>
@@ -342,11 +453,9 @@ h3{font-size:27px;margin:36px 0 10px}
       </div></li>
       <li><span class="y">2022</span><div><b>Well-indumatched pseudoforests</b><span class="v">27th International Conference on Applications of Computer Algebra (ACA), Kocaeli</span></div></li>
       <li><span class="y">2019</span><div><b>Edge-critical equimatchable bipartite graphs</b><span class="v">8th Mathematical Aspects of Computer and Information Sciences (MACIS), Gebze · <a href="https://doi.org/10.1007/978-3-030-43120-4_21"><span lang="en">Proceedings</span><span lang="tr">Bildiri kitabı</span></a></span>
-        <span class="funding"><span lang="en">Funding</span><span lang="tr">Destek</span> · <a href="#project-118E799">TÜBİTAK 1001 · 118E799</a></span>
       </div></li>
       <li><span class="y">2016</span><div><b>Minimum reload cost cycle cover in complete graphs</b><span class="v">3rd İstanbul Design Theory, Graph Theory and Combinatorics Workshop, İstanbul</span></div></li>
       <li><span class="y">2015</span><div><b>Extension of Dirac's theorem on Hamiltonicity</b><span class="v">13th Cologne-Twente Workshop on Graphs and Combinatorial Optimization (CTW), İstanbul, 149–152 · <a href="https://bilmuh.gtu.edu.tr/~dgozupek/Gozupek_CTW15_Hamiltonian.pdf#page=1">PDF</a></span>
-        <span class="funding"><span lang="en">Funding</span><span lang="tr">Destek</span> · <a href="#project-113E567">TÜBİTAK 3501 · 113E567</a></span>
       </div></li>
     </ol>
   </div>
@@ -364,20 +473,34 @@ h3{font-size:27px;margin:36px 0 10px}
 .card.past{background:transparent;border:1px solid var(--rule)}
 .card.past .k b{color:var(--soft)}
 .card.past h4{font-size:22px}
-.card.past[id]{scroll-margin-top:70px}
+.card[id]{scroll-margin-top:70px}
 .card .k a{color:inherit}
 .card .outputs{padding-top:10px;border-top:1px solid var(--rule)}
 .card .outputs p{color:var(--ink);font-weight:600}
 .card .outputs ul{margin:5px 0 0;padding-inline-start:1.2em;font-size:15px}
 .card .outputs li+li{margin-top:4px}
 .card .outputs .kind{color:var(--soft)}
+.card .outputs .related{display:block;color:var(--soft);font-size:14px}
 </style>
 <section class="view" id="v-projects"><div class="wrap">
   <h2><span lang="en">Projects</span><span lang="tr">Projeler</span></h2>
   <p class="sub"><span lang="en">Research projects funded by TÜBİTAK, the Scientific and Technological Research Council of Türkiye.</span><span lang="tr">TÜBİTAK tarafından desteklenen araştırma projeleri.</span></p>
   <h3><span lang="en">Ongoing projects</span><span lang="tr">Süren projeler</span></h3>
   <div class="pj" style="grid-template-columns:minmax(0,1fr)">
-    <div class="card"><div class="k"><b>TÜBİTAK 3501 Career · 126F284</b><span>2026–2029</span></div><h4>A structural and algorithmic study of vertex–edge domination in graphs</h4><p class="sum"><span lang="en">A vertex–edge dominating set is a set of vertices such that every edge has an endpoint in the set or next to it. The project develops this young area along three lines: structural characterisations and efficient algorithms on subclasses of bipartite and chordal graphs; the new class of well-ve-dominated graphs, in which all minimal vertex–edge dominating sets have the same size; and a theoretical framework for liar's vertex–edge domination.</span><span lang="tr">Köşe–kenar baskın küme, her kenarın bir ucu kümede ya da kümedeki bir köşeye komşu olacak biçimde seçilen bir köşe kümesidir. Proje bu genç alanı üç eksende geliştiriyor: iki parçalı ve kirişli çizgelerin alt sınıflarında yapısal karakterizasyonlar ve etkin algoritmalar; tüm minimal köşe–kenar baskın kümeleri aynı büyüklükte olan yeni iyi köşe–kenar baskılanmış çizgeler sınıfı; ve yalancı köşe–kenar baskınlık için kuramsal bir çerçeve.</span></p><p><span lang="en">Principal investigator · 36 months · with Assoc. Prof. Dr. Gülnaz Boruzanlı Ekinci (Ege University) and Assoc. Prof. Dr. Kirsti Kuenzel (Trinity College)</span><span lang="tr">Yürütücü · 36 ay · Doç. Dr. Gülnaz Boruzanlı Ekinci (Ege Üniversitesi) ve Doç. Dr. Kirsti Kuenzel (Trinity College) ile</span></p></div>
+    <div class="card" id="project-126F284">
+      <div class="k"><b>TÜBİTAK 3501 Career · <a href="https://www.gtu.edu.tr/personel/573/14219019/display.aspx">126F284</a></b><span>2026–2029</span></div>
+      <h4>A structural and algorithmic study of vertex–edge domination in graphs</h4>
+      <p class="sum"><span lang="en">The project studies the structure and complexity of vertex–edge domination and related isolation parameters. It develops structural characterisations and efficient algorithms on subclasses of bipartite and chordal graphs, studies graphs whose minimal vertex–edge dominating sets are all the same size, and builds a framework for liar's vertex–edge domination.</span><span lang="tr">Proje, köşe–kenar baskınlığının ve ilişkili yalıtım parametrelerinin yapısını ve algoritmik karmaşıklığını inceliyor. İki parçalı ve kirişli çizgelerin alt sınıfları için yapısal karakterizasyonlar ve etkin algoritmalar geliştiriyor. Tüm minimal köşe–kenar baskın kümeleri aynı büyüklükte olan çizgeleri ve yalancı köşe–kenar baskınlığı için kuramsal bir çerçeveyi ele alıyor.</span></p>
+      <p><span lang="en">Principal investigator · 36 months · with Assoc. Prof. Dr. Gülnaz Boruzanlı Ekinci (Ege University) and Assoc. Prof. Dr. Kirsti Kuenzel (Trinity College)</span><span lang="tr">Yürütücü · 36 ay · Doç. Dr. Gülnaz Boruzanlı Ekinci (Ege Üniversitesi) ve Doç. Dr. Kirsti Kuenzel (Trinity College) ile</span></p>
+      <div class="outputs">
+        <p><span lang="en">arXiv preprints</span><span lang="tr">arXiv ön baskıları</span></p>
+        <ul>
+          <li><a href="https://arxiv.org/abs/2512.12231v2">Well-ve-dominated graphs</a></li>
+          <li><a href="https://arxiv.org/abs/2612.08962">Girth bounds for well-ve-covered graphs</a></li>
+          <li><a href="https://arxiv.org/abs/2611.39474">K<sub>1,2</sub>-isolation in triangle-free cubic graphs</a></li>
+        </ul>
+      </div>
+    </div>
     <div class="card"><div class="k"><b>TÜBİTAK 1002 · 126F399</b><span>2026–2027</span></div><h4>Partial conflict-free open-neighborhood coloring on convex bipartite graphs</h4><p class="sum"><span lang="en">In a conflict-free colouring every vertex must see some colour exactly once in its open neighbourhood, and some vertices may stay uncoloured. General bipartite graphs can need unboundedly many colours, while biconvex bipartite graphs never need more than two. The project studies the boundary class between them, convex bipartite graphs: colour bounds, characterisations of the one- and two-colour cases, and exact algorithms or hardness results.</span><span lang="tr">Çatışmasız renklendirmede her köşe, açık komşuluğunda en az bir rengi tam olarak bir kez görmelidir; bazı köşeler renksiz kalabilir. Genel iki parçalı çizgelerde gereken renk sayısı sınırsız büyüyebilirken, bikonveks iki parçalı çizgelerde iki renk her zaman yeter. Proje bu ikisi arasındaki sınır sınıfı olan konveks iki parçalı çizgeleri inceliyor: renk sınırları, bir ve iki renkli durumların karakterizasyonu ve kesin algoritmalar ya da zorluk sonuçları.</span></p><p><span lang="en">Principal investigator · 12 months</span><span lang="tr">Yürütücü · 12 ay</span></p></div>
   </div>
   <h3><span lang="en">Past projects</span><span lang="tr">Tamamlanan projeler</span></h3>
@@ -385,15 +508,20 @@ h3{font-size:27px;margin:36px 0 10px}
     <div class="card past full" id="project-124F435">
       <div class="k"><b>TÜBİTAK 1002 · <a href="https://www.gtu.edu.tr/fileman/Files/UserFiles/sgdb/2025%20Y%C4%B1l%C4%B1%20%C4%B0dare%20Faaliyet%20Raporu.pdf#page=79">124F435</a></b><span>2025–2026</span></div>
       <h4>Properly colored Hamiltonian paths in edge-colored complete bipartite graphs</h4>
-      <p class="sum"><span lang="en">Studied when an edge-coloured complete bipartite graph contains a Hamiltonian path in which no two consecutive edges share a colour. The project led to two accepted journal articles, a third under review, and two conference talks.</span><span lang="tr">Kenar-boyalı bir tam iki parçalı çizgenin, ardışık iki kenarı aynı renkte olmayan bir Hamilton yolunu ne zaman içerdiği incelendi. Projeden kabul edilmiş iki dergi makalesi, hakem sürecinde bir makale ve iki konferans bildirisi çıktı.</span></p>
+      <p class="sum"><span lang="en">The project studied when an edge-coloured complete bipartite graph contains a Hamiltonian path whose consecutive edges have different colours. It led to two journal articles, a preprint, and two conference presentations.</span><span lang="tr">Kenar renkli bir tam iki parçalı çizgenin, ardışık kenarları farklı renkte olan bir Hamilton yolunu ne zaman içerdiği incelendi. Projeden iki dergi makalesi, bir ön baskı ve iki konferans sunumu çıktı.</span></p>
       <p><span lang="en">Principal investigator · 12 months</span><span lang="tr">Yürütücü · 12 ay</span></p>
       <div class="outputs">
         <p><span lang="en">Publications</span><span lang="tr">Yayınlar</span></p>
         <ul>
-          <li><a href="https://doi.org/10.15672/hujms.1797958">Properly colored Hamiltonian paths in 2-edge-colored complete bipartite graphs</a> <span class="kind">· <em>Hacettepe Journal of Mathematics and Statistics</em></span></li>
-          <li><a href="https://doi.org/10.1016/j.dam.2026.06.014">Properly colored Hamiltonian paths in edge-colored complete bipartite graphs without monochromatic and semi-monochromatic C<sub>4</sub></a> <span class="kind">· <em>Discrete Applied Mathematics</em></span></li>
+          <li>
+            <a href="https://doi.org/10.15672/hujms.1797958">Properly colored Hamiltonian paths in 2-edge-colored complete bipartite graphs</a> <span class="kind">· <em>Hacettepe Journal of Mathematics and Statistics</em></span>
+            <span class="related"><a href="https://drive.google.com/file/d/1CeKrn6SpfCN8onKMkfjxlCjOeefc1-x_/view?usp=sharing#page=322">MCWA 2025</a> · <span lang="en">International conference, 16–18 July 2025 · Online presentation hosted by Marmara University, Istanbul</span><span lang="tr">Uluslararası konferans, 16–18 Temmuz 2025 · Marmara Üniversitesi ev sahipliğinde çevrimiçi sunum, İstanbul</span></span>
+          </li>
+          <li>
+            <a href="https://doi.org/10.1016/j.dam.2026.06.014">Properly colored Hamiltonian paths in edge-colored complete bipartite graphs without monochromatic and semi-monochromatic C<sub>4</sub></a> <span class="kind">· <em>Discrete Applied Mathematics</em></span>
+            <span class="related"><a href="https://www.ums2025.org/docs/ums2025_kitap.pdf#page=76"><span lang="en">Related conference abstract at UMS 2025</span><span lang="tr">UMS 2025’teki ilgili bildiri özeti</span></a></span>
+          </li>
           <li><a href="https://arxiv.org/abs/2611.38955">Properly colored Hamiltonian paths in edge-colored complete bipartite graphs</a> <span class="kind">· <span lang="en">Preprint</span><span lang="tr">Ön baskı</span></span></li>
-          <li><a href="https://www.ums2025.org/docs/ums2025_kitap.pdf#page=76">Kenar renkli iki parçalı tam çizgelerde bazı özel koşullar altında düzgün renklendirilmiş Hamilton yolu bulma</a> <span class="kind">· UMS 2025 · <span lang="en">Conference abstract</span><span lang="tr">Bildiri özeti</span></span></li>
         </ul>
       </div>
     </div>
@@ -404,16 +532,18 @@ h3{font-size:27px;margin:36px 0 10px}
       <div class="outputs">
         <p><span lang="en">Publications</span><span lang="tr">Yayınlar</span></p>
         <ul>
-          <li><a href="https://doi.org/10.7151/dmgt.2356">Equimatchable bipartite graphs</a></li>
+          <li>
+            <a href="https://doi.org/10.7151/dmgt.2356">Equimatchable bipartite graphs</a>
+            <span class="related"><a href="https://doi.org/10.1007/978-3-030-43120-4_21"><span lang="en">Preliminary version at MACIS 2019</span><span lang="tr">MACIS 2019’daki ön sürüm</span></a></span>
+          </li>
           <li><a href="https://doi.org/10.1002/jgt.22750">Triangle-free equimatchable graphs</a></li>
-          <li><a href="https://doi.org/10.1007/978-3-030-43120-4_21">Edge-critical equimatchable bipartite graphs</a> <span class="kind">· MACIS · <span lang="en">Preliminary conference paper</span><span lang="tr">Ön sürüm bildirisi</span></span></li>
         </ul>
       </div>
     </div>
     <div class="card past" id="project-114E731">
       <div class="k"><b>TÜBİTAK–CNRS · <a href="https://www.gtu.edu.tr/kategori/2587/0/display.aspx">114E731</a></b><span>2015–2017</span></div>
       <h4><span lang="en">Reload cost concept in graph theory: A combinatorial analysis</span><span lang="tr">Çizge kuramında yeniden yükleme maliyeti kavramı ve kombinatorik analizi</span></h4>
-      <p><span lang="en">Türkiye–France bilateral project · PI: Prof. Dr. Didem Gözüpek</span><span lang="tr">Türkiye–Fransa ikili iş birliği projesi · Yürütücü: Prof. Dr. Didem Gözüpek</span></p>
+      <p><span lang="en">Türkiye–France bilateral project led by Prof. Dr. Didem Gözüpek</span><span lang="tr">Prof. Dr. Didem Gözüpek’in yürüttüğü Türkiye–Fransa ikili iş birliği projesi</span></p>
       <div class="outputs">
         <p><span lang="en">Publications</span><span lang="tr">Yayınlar</span></p>
         <ul>
@@ -431,12 +561,6 @@ h3{font-size:27px;margin:36px 0 10px}
       <div class="k"><b>TÜBİTAK 3501 Career · <a href="https://www.gtu.edu.tr/kategori/2587/0/display.aspx">113E567</a></b><span>2014–2017</span></div>
       <h4>Resource allocation and routing for green networks</h4>
       <p><span lang="en">Scholar · PI: Prof. Dr. Didem Gözüpek</span><span lang="tr">Bursiyer · Yürütücü: Prof. Dr. Didem Gözüpek</span></p>
-      <div class="outputs">
-        <p><span lang="en">Publications</span><span lang="tr">Yayınlar</span></p>
-        <ul>
-          <li><a href="https://bilmuh.gtu.edu.tr/~dgozupek/Gozupek_CTW15_Hamiltonian.pdf#page=1">Extension of Dirac theorem on Hamiltonicity</a> <span class="kind">· CTW 2015 · <span lang="en">Conference paper</span><span lang="tr">Konferans bildirisi</span></span></li>
-        </ul>
-      </div>
     </div>
   </div>
 </div></section>
