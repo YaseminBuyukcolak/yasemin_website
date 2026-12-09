@@ -105,8 +105,8 @@ html[data-lang=en] [lang=tr],html[data-lang=tr] [lang=en]{display:none!important
     <a href="#contact"><span lang="en">Contact</span><span lang="tr">İletişim</span></a>
   </div>
   <div class="lang" role="group" aria-label="Language">
-    <button type="button" id="l-en" aria-pressed="true">EN</button>
-    <button type="button" id="l-tr" aria-pressed="false">TR</button>
+    <button type="button" id="l-en" aria-label="English" aria-pressed="true">EN</button>
+    <button type="button" id="l-tr" aria-label="Turkish" aria-pressed="false">TR</button>
   </div>
   <button type="button" id="mb" aria-label="Menu" aria-controls="links" aria-expanded="false"><i></i><i></i><i></i></button>
 </div></nav>
@@ -715,6 +715,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 const $=id=>document.getElementById(id);
 document.documentElement.classList.add('js');
 const hero=$('hero'),links=$('links'),mb=$('mb');
+const nav=mb.closest('nav');
 const views=[...document.querySelectorAll('.view')];
 
 /* tabs */
@@ -740,13 +741,26 @@ mb.addEventListener('click',e=>{
 links.addEventListener('click',e=>{
   if(e.target.closest('a')?.hash===location.hash)closeMenu();
 });
-mb.closest('nav').addEventListener('keydown',e=>{
+nav.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&links.classList.contains('is-open')){closeMenu();mb.focus();}
 });
 
 /* language */
 const be=$('l-en'),bt=$('l-tr');
-const setLang=l=>{document.documentElement.dataset.lang=l;document.documentElement.lang=l;be.setAttribute('aria-pressed',l==='en');bt.setAttribute('aria-pressed',l==='tr');try{localStorage.setItem('lang',l)}catch(e){}};
+const languageGroup=be.closest('.lang');
+const setLang=l=>{
+  const turkish=l==='tr';
+  document.documentElement.dataset.lang=l;
+  document.documentElement.lang=l;
+  nav.setAttribute('aria-label',turkish?'Ana menü':'Main');
+  mb.setAttribute('aria-label',turkish?'Menü':'Menu');
+  languageGroup.setAttribute('aria-label',turkish?'Dil seçimi':'Language');
+  be.setAttribute('aria-label',turkish?'İngilizce':'English');
+  bt.setAttribute('aria-label',turkish?'Türkçe':'Turkish');
+  be.setAttribute('aria-pressed',!turkish);
+  bt.setAttribute('aria-pressed',turkish);
+  try{localStorage.setItem('lang',l)}catch(e){}
+};
 be.addEventListener('click',()=>setLang('en'));bt.addEventListener('click',()=>setLang('tr'));
 let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
 setLang(saved==='tr'?'tr':'en');
