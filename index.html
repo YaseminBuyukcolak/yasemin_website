@@ -688,7 +688,7 @@ html[data-lang=en] .cv-download [hreflang=en],html[data-lang=tr] .cv-download [h
   #v-cv .cv-profiles{margin:8pt 0 0;gap:3pt 10pt}
   #v-cv .cv-basics{display:block}
   #v-cv .cv-part{margin-top:10pt}
-  #v-cv .cv-part[aria-labelledby=cv-teaching-title],#v-cv .cv-part[aria-labelledby=cv-skills-title]{break-inside:avoid}
+  #v-cv .cv-part:is([aria-labelledby=cv-teaching-title],[aria-labelledby=cv-research-title],[aria-labelledby=cv-skills-title]){break-inside:avoid}
   #v-cv .row,#v-cv .list li{grid-template-columns:5.9em minmax(0,1fr);gap:0 9pt;border-color:#ddd;padding:2.5pt 0;break-inside:avoid}
   #v-cv .list{border-color:#ddd}
   #v-cv .list b{font-weight:600}
@@ -749,7 +749,7 @@ html[data-lang=en] .cv-download [hreflang=en],html[data-lang=tr] .cv-download [h
   <div class="cv-basics">
     <section class="cv-part" aria-labelledby="cv-positions-title">
       <h3 id="cv-positions-title"><span lang="en">Academic appointments</span><span lang="tr">Akademik görevler</span></h3>
-      <div class="row"><time><span lang="en">Current</span><span lang="tr">Güncel</span></time><div><b><span lang="en">Research assistant (Ph.D.)</span><span lang="tr">Araştırma görevlisi doktor</span></b><span><span lang="en">Department of Mathematics, Gebze Technical University. Postdoctoral research and undergraduate teaching since 2022.</span><span lang="tr">Matematik Bölümü, Gebze Teknik Üniversitesi. 2022’den beri doktora sonrası araştırma ve lisans dersleri.</span></span><span><a href="https://www.gtu.edu.tr/en/icerik/8/32034/display.aspx"><span lang="en">University appointment reference</span><span lang="tr">Üniversite kaydı</span></a></span></div></div>
+      <div class="row"><time><span lang="en">Current</span><span lang="tr">Güncel</span></time><div><b><span lang="en">Research assistant (Ph.D.)</span><span lang="tr">Araştırma görevlisi doktor</span></b><span><span lang="en">Department of Mathematics, Gebze Technical University. Postdoctoral research and undergraduate teaching since 2022.</span><span lang="tr">Matematik Bölümü, Gebze Teknik Üniversitesi. 2022’den beri doktora sonrası araştırma ve lisans dersleri.</span></span></div></div>
       <div class="row"><time>2013-2022</time><div><b><span lang="en">Graduate research assistant</span><span lang="tr">Araştırma görevlisi</span></b><span><span lang="en">Department of Mathematics, Gebze Technical University</span><span lang="tr">Matematik Bölümü, Gebze Teknik Üniversitesi</span></span></div></div>
       <div class="row"><time>2011-2013</time><div><b><span lang="en">Graduate research assistant</span><span lang="tr">Araştırma görevlisi</span></b><span><span lang="en">Department of Mathematics, Bilkent University</span><span lang="tr">Matematik Bölümü, Bilkent Üniversitesi</span></span></div></div>
     </section>
@@ -782,7 +782,7 @@ html[data-lang=en] .cv-download [hreflang=en],html[data-lang=tr] .cv-download [h
   <section class="cv-part" aria-labelledby="cv-projects-title">
     <h3 id="cv-projects-title"><span lang="en">Funded research projects</span><span lang="tr">Destekli araştırma projeleri</span></h3>
     <ol class="list cv-projects" id="cv-projects"></ol>
-    <p><span lang="en">Publications on reload costs and Hamiltonicity also acknowledge support from</span><span lang="tr">Yeniden yükleme maliyetleri ve Hamilton yolları üzerine yayınlarda belirtilen destek</span> <a href="#project-114E731">TÜBİTAK–CNRS 114E731</a>.</p>
+    <p><span lang="en">Publications on reload costs and Hamiltonicity also acknowledge support from</span><span lang="tr">Yeniden yükleme maliyetleri ve Hamilton yolları üzerine yayınlarda belirtilen destek</span> TÜBİTAK–CNRS 114E731.</p>
   </section>
   <section class="cv-part" aria-labelledby="cv-publications-title">
     <h3 id="cv-publications-title"><span lang="en">Articles and preprints</span><span lang="tr">Makaleler ve ön baskılar</span></h3>
@@ -891,8 +891,11 @@ pf.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   document.querySelectorAll('#v-publications [data-k]').forEach(d=>{d.hidden=!(f==='all'||d.dataset.k===f)});});
 
 /* Reuse the publication, project and course records in the CV. */
-$('cv-publications').append(document.querySelector('#v-publications [data-k="art"] .list').cloneNode(true));
-$('cv-talks').append(document.querySelector('#v-publications [data-k="talk"] .list').cloneNode(true));
+for(const [id,kind] of [['cv-publications','art'],['cv-talks','talk']]){
+  const records=document.querySelector('#v-publications [data-k="'+kind+'"] .list').cloneNode(true);
+  records.querySelectorAll('.funding a').forEach(link=>link.replaceWith(...link.childNodes));
+  $(id).append(records);
+}
 
 const cvProjects=$('cv-projects');
 for(const project of document.querySelectorAll('#v-projects .card[id]:not(#project-114E731)')){
@@ -907,7 +910,7 @@ for(const project of document.querySelectorAll('#v-projects .card[id]:not(#proje
   title.append(link);
   const funding=document.createElement('span');
   funding.className='v';
-  funding.append(...project.querySelector('.k b').cloneNode(true).childNodes);
+  funding.textContent=project.querySelector('.k b').textContent;
   const role=document.createElement('span');
   role.className='v';
   role.append(...project.querySelector(':scope > p:not(.sum)').cloneNode(true).childNodes);
