@@ -76,6 +76,8 @@ def home_head(source, language, paths):
         head = head.replace("Dr. Yasemin Büyükçolak · Researcher (PhD), Graph Theory",
                             "Dr. Yasemin Büyükçolak · Araştırmacı, Çizge Kuramı")
         head = head.replace('"jobTitle":"Researcher (PhD)"', '"jobTitle":"Araştırmacı"')
+        head = head.replace("https://www.gtu.edu.tr/en/personel/573/14219019/display.aspx",
+                            "https://www.gtu.edu.tr/personel/573/14219019/display.aspx")
     return head
 
 
