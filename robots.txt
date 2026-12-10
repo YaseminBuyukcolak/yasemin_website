@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://yaseminbuyukcolak.github.io/yasemin_website/sitemap.xml
+Sitemap: https://yaseminbuyukcolak.com/sitemap.xml
