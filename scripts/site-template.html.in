@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dr. Yasemin Büyükçolak</title>
+<meta name="description" content="Dr. Yasemin Büyükçolak (Yasemin Buyukcolak) is a mathematician working in graph theory and combinatorics. Research, publications, talks, projects, teaching, CV and contact.">
+<meta name="author" content="Yasemin Büyükçolak">
+<meta name="keywords" content="Yasemin Büyükçolak, Yasemin Buyukcolak, Dr. Yasemin Büyükçolak, mathematician, graph theory, combinatorics, structural graph theory, algorithmic graph theory, combinatorial optimization, vertex-edge domination, ve-domination number, well-ve-dominated graphs, well-ve-covered graphs, isolation in graphs, isolation number, K1,2-isolation, conflict-free open neighborhood coloring, CFON coloring, convex bipartite graphs">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://yaseminbuyukcolak.com/">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="sitemap" type="application/xml" href="sitemap.xml">
+<meta name="theme-color" content="#2a1228">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Yasemin Büyükçolak">
+<meta property="og:title" content="Dr. Yasemin Büyükçolak · Mathematician, Graph Theory">
+<meta property="og:description" content="Research, publications, talks, projects and teaching of Dr. Yasemin Büyükçolak, mathematician in graph theory and combinatorics.">
+<meta property="og:url" content="https://yaseminbuyukcolak.com/">
+<meta property="profile:first_name" content="Yasemin">
+<meta property="profile:last_name" content="Büyükçolak">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","name":"Yasemin Büyükçolak","alternateName":["Yasemin Buyukcolak","Dr. Yasemin Büyükçolak","Y. Büyükçolak"],"givenName":"Yasemin","familyName":"Büyükçolak","honorificPrefix":"Dr.","jobTitle":"Mathematician","description":"Mathematician working in graph theory and combinatorics.","email":"mailto:y.buyukcolak@gtu.edu.tr","url":"https://yaseminbuyukcolak.com/","alumniOf":[{"@type":"CollegeOrUniversity","name":"Gebze Technical University"},{"@type":"CollegeOrUniversity","name":"Bilkent University"}],"knowsAbout":["Graph theory","Combinatorics","Structural graph theory","Algorithmic graph theory","Combinatorial optimization","Network optimization"],"identifier":"https://orcid.org/0000-0001-9591-8671","sameAs":["https://orcid.org/0000-0001-9591-8671","https://scholar.google.com/citations?user=jy2bDhIAAAAJ","https://www.researchgate.net/profile/Yasemin-Bueyuekcolak-2","https://arxiv.org/search/math?searchtype=author&query=B%C3%BCy%C3%BCk%C3%A7olak%2C+Y"]}}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* VOICE  warm, elegant, open: a mathematician's own home on the web, inviting to colleagues and students
+   IDEA   an evening chalkboard in plum: a living graph drifts across it while a properly coloured path is traced through; warm paper pages beneath
+   PICTURE animated canvas graph in the header of every tab: 18 drifting vertices, faint edges in three warm inks, one bright path with a travelling point
+   COLOUR plum #2a1228 header in both themes; warm paper #fffaf4 / ink #2a1526; inks coral #ff7a59, saffron #ffc145, rose #ff5d8f
+   TYPE   Instrument Serif (display) + Figtree (text)
+   LAYOUT tabbed site: sticky nav (menu button on small screens), tall header on Home and slim on other tabs, content in ruled warm pages; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#fffaf4,#1a0e18);--ink:light-dark(#2a1526,#f4e9e3);--soft:light-dark(#735d69,#bca8b0);--rule:light-dark(#ecdfd3,#3a2434);--tint:light-dark(#fbeee1,#271527);--acc:light-dark(#b92f55,#ff9a7d);--plum:#2a1228;--c1:#ff7a59;--c2:#ffc145;--c3:#ff5d8f;--cream:#fff1e4;--content-width:1120px;--gutter:clamp(16px,5vw,72px)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@supports not (color:light-dark(white,black)){
+  :root{--bg:#fffaf4;--ink:#2a1526;--soft:#735d69;--rule:#ecdfd3;--tint:#fbeee1;--acc:#b92f55}
+  :root[data-theme=dark]{--bg:#1a0e18;--ink:#f4e9e3;--soft:#bca8b0;--rule:#3a2434;--tint:#271527;--acc:#ff9a7d}
+  @media(prefers-color-scheme:dark){
+    :root:not([data-theme=light]){--bg:#1a0e18;--ink:#f4e9e3;--soft:#bca8b0;--rule:#3a2434;--tint:#271527;--acc:#ff9a7d}
+  }
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.06;letter-spacing:-.01em;text-wrap:balance;margin:0}
+a{color:var(--acc);text-underline-offset:3px}
+.wrap{max-width:var(--content-width);margin:0 auto;padding-inline:var(--gutter)}
+html[data-lang=en] [lang=tr],html[data-lang=tr] [lang=en]{display:none!important}
+.js .view{display:none}.js .view.on{display:block}
+:focus-visible{outline:2px solid var(--c2);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{--nav-height:58px;position:sticky;top:0;z-index:9;background:var(--plum);background:color-mix(in srgb,var(--plum) 92%,transparent);backdrop-filter:blur(10px);color:var(--cream)}
+.nav .in{display:flex;align-items:center;gap:8px 20px;min-height:var(--nav-height);position:relative}
+.nav .me{font:400 23px "Instrument Serif",Georgia,serif;color:var(--cream);text-decoration:none;white-space:nowrap;margin-right:auto}
+.links{display:flex;gap:4px}
+.links a{color:#d9c3cc;text-decoration:none;font-size:15px;font-weight:500;padding:9px 12px;border-radius:20px;white-space:nowrap}
+.links a:hover{color:#fff}
+.links a[aria-current=page]{background:#ffffff1c;color:#fff}
+.lang{display:flex;border:1px solid #5b3a55;border-radius:22px;overflow:hidden;flex:none}
+#mb{display:none;width:44px;height:44px;border:0;background:transparent;cursor:pointer;padding:12px 10px;flex:none}
+#mb i{display:block;height:2px;background:var(--cream);border-radius:2px;margin:5px 0}
+@media(max-width:1100px){
+  .nav .in{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-rows:var(--nav-height) auto;gap:0 clamp(6px,2vw,20px)}
+  .nav .me{grid-area:1 / 1;font-size:clamp(18px,5vw,23px);line-height:1.08;white-space:normal}
+  .lang{grid-area:1 / 2}
+  #mb{display:block;grid-area:1 / 3}
+  .links{
+    display:none;grid-row:2;grid-column:1 / -1;flex-direction:column;
+    margin-inline:calc(0px - var(--gutter));
+    background:var(--plum);padding:8px var(--gutter) 16px;border-top:1px solid #4a2a45;
+    max-height:calc(100vh - var(--nav-height));max-height:calc(100dvh - var(--nav-height));
+    overflow-y:auto;overscroll-behavior-y:contain;box-shadow:0 12px 22px #1a0e1833
+  }
+  .links.is-open{display:flex}
+  .links a{flex:none;display:flex;align-items:center;min-height:44px;font-size:17px;padding:9px 12px}
+}
+@media(min-width:540px) and (max-width:1100px) and (max-height:500px){
+  .links.is-open{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:540px) and (max-width:1100px) and (max-height:280px){
+  .links.is-open{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .links a{padding-inline:8px;white-space:normal}
+}
+</style>
+<style>
+.hero{position:relative;overflow:hidden;color:var(--cream);background:radial-gradient(120% 90% at 88% 100%,#7a2440 0%,#4a1a3a 38%,var(--plum) 72%)}
+.hero canvas{position:absolute;top:0;left:50%;width:min(100%,var(--content-width));height:100%;transform:translateX(-50%)}
+.hero .txt{position:relative;padding-top:clamp(56px,9vw,120px);padding-bottom:clamp(64px,10vw,130px);pointer-events:none}
+.hero .txt a{pointer-events:auto}
+.hero h1{font-size:clamp(52px,8.6vw,112px);line-height:.95}
+.hero h1 span{display:block}
+.hero .role{font-size:clamp(17px,1.55vw,20px);color:#f3dfe0;margin:22px 0 0;max-width:38em;font-weight:500;letter-spacing:.01em}
+.hero .role i{font-style:normal;color:#ffc145;margin:0 .35em}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:24px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid #8a5f78;color:var(--cream);background:#2a122899}
+.btn.main{background:var(--cream);color:var(--plum);border-color:var(--cream)}
+.btn:hover{border-color:var(--cream)}
+.hero.small .txt{padding-top:34px;padding-bottom:34px}
+.hero.small h1{font-size:clamp(34px,4.4vw,52px)}
+.hero.small h1 span{display:inline}
+.hero.small .role{margin-top:6px;font-size:16.5px}
+.hero.small .cta{display:none}
+@media(max-width:900px){
+  .hero{--graph-space:clamp(112px,35vw,198px)}
+  .hero.small{--graph-space:clamp(68px,16vw,96px)}
+  .hero .txt{padding-top:clamp(32px,8vw,46px)}
+  .hero.small .txt{padding-top:24px}
+  .hero .txt,.hero.small .txt{padding-bottom:var(--graph-space)}
+}
+@media(max-width:900px) and (max-height:500px) and (orientation:landscape){
+  .hero{--graph-space:84px}
+  .hero.small{--graph-space:64px}
+  .hero .txt,.hero.small .txt{padding-top:20px}
+  .hero h1{font-size:clamp(38px,7vw,56px)}
+  .hero h1 span{display:inline}
+  .hero .role{margin-top:12px}
+  .cta{margin-top:16px}
+}
+</style>
+<header class="hero" id="hero">
+  <canvas id="g" aria-hidden="true"></canvas>
+  <div class="wrap txt">
+    <h1><span>Dr. Yasemin </span><span>Büyükçolak</span></h1>
+    <p class="role"><span lang="en">Mathematician <i>·</i> Graph theorist <i>·</i> Combinatorialist</span><span lang="tr">Matematikçi <i>·</i> Çizge kuramcısı <i>·</i> Kombinatorikçi</span></p>
+    <div class="cta">
+      <a class="btn main" href="research/" data-tr-href="tr/arastirma/"><span lang="en">Research</span><span lang="tr">Araştırma</span></a>
+      <a class="btn" href="#contact"><span lang="en">Get in touch</span><span lang="tr">İletişime geçin</span></a>
+    </div>
+  </div>
+</header>
+
+<style>
+main section{padding-block:clamp(36px,5vw,68px)}
+h2{font-size:clamp(36px,4.6vw,54px);margin-bottom:8px}
+.lead{font-size:clamp(19px,2vw,22px);line-height:1.5;max-width:60ch;margin:0 0 8px}
+.sub{color:var(--soft);max-width:62ch;margin:0 0 28px}
+h3{font-size:27px;margin:36px 0 10px}
+.split{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:32px 64px;align-items:start}
+@media(max-width:800px){.split{grid-template-columns:minmax(0,1fr)}}
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:36px}
+.door{display:block;text-decoration:none;color:var(--ink);background:var(--tint);border-radius:16px;padding:20px 22px;border:1px solid transparent;transition:border-color .2s,transform .2s}
+.door:hover{border-color:var(--acc);transform:translateY(-2px)}
+.door b{font:400 26px "Instrument Serif",Georgia,serif;display:block}
+.door>span{color:var(--soft);font-size:15px}
+.news{list-style:none;margin:0;padding:0;columns:2;column-gap:56px}
+.news li{break-inside:avoid}
+.homeintro>div:first-child{max-width:820px}
+@media(max-width:800px){.news{columns:1}}
+.news li{padding:13px 0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:12px;font-size:15.5px}
+.news time{white-space:nowrap;color:var(--acc);font-weight:500;font-variant-numeric:tabular-nums}
+</style>
+<main>
+<section class="view on" id="v-home"><div class="wrap">
+  <div class="homeintro">
+    <div>
+      <p class="lead">
+        <span lang="en">I’m a mathematician working in graph theory and combinatorics. It usually starts with a few dots on a page. Then someone asks, “What if we connect these two as well?” That someone is usually me. I’m also the one who thinks it’ll take five minutes.</span>
+        <span lang="tr">Matematikçiyim. Çizge kuramı ve kombinatorik çalışıyorum. İşe genelde kâğıda birkaç nokta çizerek başlıyorum. Sonra biri “Şu ikisini de bağlasak ne olur?” diyor. O kişi genellikle benim. “Beş dakika sürer” diyen de benim.</span>
+      </p>
+    </div>
+    <div>
+      <h3><span lang="en">Recent news</span><span lang="tr">Son gelişmeler</span></h3>
+      <ul class="news">
+        <li><time><span lang="en">Dec 2026</span><span lang="tr">Ara 2026</span></time><span><span lang="en">The start date for the TÜBİTAK 1002 project <a href="#project-126F399">Partial conflict-free open-neighborhood coloring on convex bipartite graphs</a> is 15 December 2026.</span><span lang="tr">TÜBİTAK 1002 destekli <a href="#project-126F399">Partial conflict-free open-neighborhood coloring on convex bipartite graphs</a> projesinin başlangıç tarihi 15 Aralık 2026.</span></span></li>
+        <li><time><span lang="en">Dec 2026</span><span lang="tr">Ara 2026</span></time><span><span lang="en">New paper with Kirsti Kuenzel on arXiv: <a href="https://arxiv.org/abs/2612.08962">Girth bounds for well-ve-covered graphs</a>.</span><span lang="tr">Kirsti Kuenzel ile yeni makale arXiv'de: <a href="https://arxiv.org/abs/2612.08962">Girth bounds for well-ve-covered graphs</a>.</span></span></li>
+        <li><time><span lang="en">Nov 2026</span><span lang="tr">Kas 2026</span></time><span><span lang="en">New paper with F. Yetgin on arXiv: <a href="https://arxiv.org/abs/2611.39474">K<sub>1,2</sub>-isolation in triangle-free cubic graphs</a>.</span><span lang="tr">F. Yetgin ile yeni makale arXiv'de: <a href="https://arxiv.org/abs/2611.39474">K<sub>1,2</sub>-isolation in triangle-free cubic graphs</a>.</span></span></li>
+        <li><time><span lang="en">Nov 2026</span><span lang="tr">Kas 2026</span></time><span><span lang="en">New paper with F. Yetgin on arXiv: <a href="https://arxiv.org/abs/2611.38955">Properly colored Hamiltonian paths in edge-colored complete bipartite graphs</a>.</span><span lang="tr">F. Yetgin ile yeni makale arXiv'de: <a href="https://arxiv.org/abs/2611.38955">Properly colored Hamiltonian paths in edge-colored complete bipartite graphs</a>.</span></span></li>
+        <li><time><span lang="en">Nov 2026</span><span lang="tr">Kas 2026</span></time><span><span lang="en">Paper with F. Yetgin, <a href="https://doi.org/10.1016/j.dam.2026.06.014">Properly colored Hamiltonian paths in edge-colored complete bipartite graphs without monochromatic and semi-monochromatic C<sub>4</sub></a>, published in <em>Discrete Applied Mathematics</em>, vol. 393.</span><span lang="tr">F. Yetgin ile ortak makale <a href="https://doi.org/10.1016/j.dam.2026.06.014">Properly colored Hamiltonian paths in edge-colored complete bipartite graphs without monochromatic and semi-monochromatic C<sub>4</sub></a>, <em>Discrete Applied Mathematics</em>, cilt 393'te yayımlandı.</span></span></li>
+        <li><time><span lang="en">Oct 2026</span><span lang="tr">Eki 2026</span></time><span><span lang="en">TÜBİTAK 1002 project <a href="#project-126F399">Partial conflict-free open-neighborhood coloring on convex bipartite graphs</a> accepted for funding.</span><span lang="tr">TÜBİTAK 1002 projesi <a href="#project-126F399">Partial conflict-free open-neighborhood coloring on convex bipartite graphs</a> desteklenmeye hak kazandı.</span></span></li>
+        <li><time><span lang="en">Aug 2026</span><span lang="tr">Ağu 2026</span></time><span><span lang="en">Revised version of the paper <a href="https://arxiv.org/abs/2512.12231">Well-ve-dominated graphs</a> posted on arXiv.</span><span lang="tr"><a href="https://arxiv.org/abs/2512.12231">Well-ve-dominated graphs</a> makalesinin gözden geçirilmiş sürümü arXiv'de yayımlandı.</span></span></li>
+        <li><time><span lang="en">Aug 2026</span><span lang="tr">Ağu 2026</span></time><span><span lang="en">TÜBİTAK 3501 Career project <a href="#project-126F284">A structural and algorithmic study of vertex–edge domination in graphs</a> begins.</span><span lang="tr">TÜBİTAK 3501 Kariyer projesi <a href="#project-126F284">A structural and algorithmic study of vertex–edge domination in graphs</a> başladı.</span></span></li>
+        <li><time><span lang="en">Jul 2026</span><span lang="tr">Tem 2026</span></time><span><span lang="en">Paper <a href="https://doi.org/10.15672/hujms.1797958">Properly colored Hamiltonian paths in 2-edge-colored complete bipartite graphs</a> accepted in <em>Hacettepe Journal of Mathematics and Statistics</em>; now online.</span><span lang="tr"><a href="https://doi.org/10.15672/hujms.1797958">Properly colored Hamiltonian paths in 2-edge-colored complete bipartite graphs</a> makalesi <em>Hacettepe Journal of Mathematics and Statistics</em>'te kabul edildi; çevrimiçi yayımlandı.</span></span></li>
+        <li><time><span lang="en">May 2026</span><span lang="tr">May 2026</span></time><span><span lang="en">TÜBİTAK 1002 project <a href="#project-124F435">Properly colored Hamiltonian paths in edge-colored complete bipartite graphs</a> completed.</span><span lang="tr">TÜBİTAK 1002 projesi <a href="#project-124F435">Properly colored Hamiltonian paths in edge-colored complete bipartite graphs</a> tamamlandı.</span></span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="doors">
+    <a class="door" href="research/" data-tr-href="tr/arastirma/"><b><span lang="en">Research</span><span lang="tr">Araştırma</span></b><span><span lang="en">The questions I work on, with examples.</span><span lang="tr">Üzerinde çalıştığım sorular ve birkaç örnek.</span></span></a>
+    <a class="door" href="publications/" data-tr-href="tr/yayinlar/"><b><span lang="en">Publications</span><span lang="tr">Yayınlar</span></b><span><span lang="en">Articles and conference talks.</span><span lang="tr">Makaleler ve konferans bildirileri.</span></span></a>
+    <a class="door" href="#teaching"><b><span lang="en">Teaching</span><span lang="tr">Dersler</span></b><span><span lang="en">Courses I teach and notes for students.</span><span lang="tr">Verdiğim dersler ve öğrenciler için notlar.</span></span></a>
+    <a class="door" href="#blog"><b>Blog</b><span><span lang="en">Notes on new papers and projects.</span><span lang="tr">Yeni makaleler ve projeler üzerine notlar.</span></span></a>
+    <a class="door" href="#contact"><b><span lang="en">Collaborate</span><span lang="tr">İş birliği</span></b><span><span lang="en">Have a problem in mind? Write to me.</span><span lang="tr">Aklınızda bir problem mi var? Bana yazın.</span></span></a>
+  </div>
+</div></section>
+
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px;padding:0;list-style:none}
+.chips li{border:1px solid var(--rule);border-radius:20px;padding:6px 14px;font-size:15px;font-weight:500}
+.themes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.theme{display:grid;align-content:start;gap:10px;background:var(--tint);border:1px solid var(--rule);border-radius:18px;padding:clamp(14px,2vw,22px)}
+.theme h4{font:400 27px/1.1 "Instrument Serif",Georgia,serif;margin:0}
+.theme p{margin:0;color:var(--ink);font-size:15.5px}
+.theme figure{margin:0}
+.theme-diagram{
+  --diagram-amber:#ffd279;--diagram-rose:#ff87a8;--diagram-mint:#96dfc9;--diagram-edge:#b99fb5;
+  background:radial-gradient(ellipse at 78% 13%,#58304c,transparent 68%),#2a1528;
+  color:#f8e8ef;border-radius:12px;overflow:hidden
+}
+.theme-diagram svg{display:block;width:100%;height:auto}
+.theme-diagram text{fill:currentColor;font:500 14px Figtree,system-ui,sans-serif}
+.theme-diagram .edge{fill:none;stroke:var(--diagram-edge);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.theme-diagram .guide{fill:none;stroke:#b99fb559;stroke-width:1}
+.theme-diagram .muted{opacity:.42}
+.theme-diagram .mark{stroke-width:3.6}
+.theme-diagram .amber{stroke:var(--diagram-amber)}
+.theme-diagram .rose{stroke:var(--diagram-rose)}
+.theme-diagram .mint{stroke:var(--diagram-mint)}
+.theme-diagram .node{fill:#2a1528;stroke:#f8e8ef;stroke-width:1.8}
+.theme-diagram .selected{fill:var(--diagram-amber);stroke:var(--diagram-amber)}
+.theme-diagram .removed{fill:#8b7088;stroke:#c6adc3}
+.theme-diagram .retained{fill:var(--diagram-mint);stroke:var(--diagram-mint)}
+.theme-diagram .region{fill:#ffd2791f;stroke:#ffd27999;stroke-dasharray:4 4}
+.theme figcaption{margin-top:7px;color:var(--soft);font-size:14px;line-height:1.42}
+.co{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:0 36px;border-top:1px solid var(--rule)}
+.co li{padding:13px 0;border-bottom:1px solid var(--rule)}
+.co b{font-weight:600;display:block}.co b span{display:inline}.co b a{color:var(--ink)}
+.co li>span{color:var(--soft);font-size:15px}
+.co li>span a{color:inherit}
+.open{border:1px dashed var(--acc);border-radius:16px;padding:22px;margin-top:28px}
+.open p{margin:0;max-width:64ch}
+@media(max-width:640px){.themes{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="view" id="v-research"><div class="wrap">
+  <h2><span lang="en">Research</span><span lang="tr">Araştırma</span></h2>
+  <p class="lead">
+    <span lang="en">I try my ideas on small examples first. When the first three support my guess, I’m pleased. When the fourth proves me wrong, I’m even more pleased. Usually by the next morning.</span>
+    <span lang="tr">Bir fikrim varsa önce küçük örneklerde deniyorum. İlk üç örnek tahminimi destekleyince seviniyorum. Dördüncüsü yanıldığımı gösterince daha çok seviniyorum. Genellikle ertesi gün.</span>
+  </p>
+  <h3><span lang="en">Interests</span><span lang="tr">İlgi alanları</span></h3>
+  <ul class="chips">
+    <li><span lang="en">Structural graph theory</span><span lang="tr">Yapısal çizge kuramı</span></li>
+    <li><span lang="en">Algorithmic graph theory</span><span lang="tr">Algoritmik çizge kuramı</span></li>
+    <li><span lang="en">Combinatorial optimization</span><span lang="tr">Kombinatoryal optimizasyon</span></li>
+    <li><span lang="en">Network optimization</span><span lang="tr">Ağ optimizasyonu</span></li>
+    <li><span lang="en">Graph colourings</span><span lang="tr">Çizge boyamaları</span></li>
+    <li><span lang="en">Paths and cycles</span><span lang="tr">Yollar ve devirler</span></li>
+    <li><span lang="en">Matchings</span><span lang="tr">Eşlemeler</span></li>
+    <li><span lang="en">Domination</span><span lang="tr">Baskınlık</span></li>
+    <li><span lang="en">Computational complexity</span><span lang="tr">Hesaplama karmaşıklığı</span></li>
+  </ul>
+  <h3><span lang="en">Current research themes</span><span lang="tr">Üzerinde çalıştığım konular</span></h3>
+  <div class="themes">
+    <div class="theme">
+      <h4><span lang="en">Properly coloured Hamiltonian paths</span><span lang="tr">Düzgün renklendirilmiş Hamilton yolları</span></h4>
+      <figure>
+        <div class="theme-diagram">
+          <svg viewBox="0 0 360 174" aria-hidden="true">
+            <rect class="guide" x="63" y="20" width="44" height="130" rx="22"/>
+            <rect class="guide" x="253" y="20" width="44" height="130" rx="22"/>
+            <path class="edge rose muted" d="M85 38L275 85M85 85L275 132"/>
+            <path class="edge amber muted" d="M85 38L275 132M85 132L275 38"/>
+            <path class="edge amber mark" d="M85 38H275M85 85H275M85 132H275"/>
+            <path class="edge rose mark" d="M275 38L85 85M275 85L85 132"/>
+            <g class="node">
+              <circle cx="85" cy="38" r="6"/><circle cx="85" cy="85" r="6"/><circle cx="85" cy="132" r="6"/>
+              <circle cx="275" cy="38" r="6"/><circle cx="275" cy="85" r="6"/><circle cx="275" cy="132" r="6"/>
+            </g>
+            <g text-anchor="end"><text x="52" y="43">u₁</text><text x="52" y="90">u₂</text><text x="52" y="137">u₃</text></g>
+            <text x="308" y="43">v₁</text><text x="308" y="90">v₂</text><text x="308" y="137">v₃</text>
+            <text x="180" y="156" text-anchor="middle">K₃,₃</text>
+          </svg>
+        </div>
+        <figcaption><span lang="en">The highlighted path in K₃,₃ visits all six vertices and alternates between two edge colours.</span><span lang="tr">K₃,₃ çizgesinde vurgulanan yol, iki kenar rengi arasında dönüşümlü ilerleyerek altı köşenin tamamına uğrar.</span></figcaption>
+      </figure>
+      <p>
+        <span lang="en">A properly coloured Hamiltonian path visits every vertex exactly once and has different colours on consecutive edges. Fatih Yetgin and I showed that such a path must exist in an edge-coloured balanced complete bipartite graph if it has no monochromatic or semi-monochromatic 4-cycles. <a href="https://doi.org/10.1016/j.dam.2026.06.014">Read the paper</a>.</span>
+        <span lang="tr">Düzgün renklendirilmiş bir Hamilton yolu her köşeye tam bir kez uğrar ve ardışık kenarları farklı renklerdedir. Fatih Yetgin’le yaptığımız çalışmada, kenar renkli ve dengeli tam iki parçalı bir çizgede tek renkli veya yarı tek renkli dört köşeli devirler bulunmadığında böyle bir yolun var olduğunu gösterdik. <a href="https://doi.org/10.1016/j.dam.2026.06.014">Makaleyi okuyun</a>.</span>
+      </p>
+    </div>
+    <div class="theme">
+      <h4><span lang="en">Matchings and induced matchings</span><span lang="tr">Eşlemeler ve indüklenmiş eşlemeler</span></h4>
+      <figure>
+        <div class="theme-diagram">
+          <svg viewBox="0 0 360 174" aria-hidden="true">
+            <path class="guide" d="M174 24V150"/>
+            <path class="edge" d="M24 79L56 57 86 79 116 57 148 79"/>
+            <path class="edge amber mark" d="M24 79L56 57M116 57L148 79"/>
+            <g class="node">
+              <circle cx="24" cy="79" r="5"/><circle cx="56" cy="57" r="5"/><circle cx="86" cy="79" r="5"/>
+              <circle cx="116" cy="57" r="5"/><circle cx="148" cy="79" r="5"/>
+            </g>
+            <path class="edge" d="M256 25L298 49V97L256 121 214 97V49Z"/>
+            <path class="edge mint mark" d="M256 25L298 49M256 121L214 97"/>
+            <g class="node">
+              <circle cx="256" cy="25" r="5"/><circle cx="298" cy="49" r="5"/><circle cx="298" cy="97" r="5"/>
+              <circle cx="256" cy="121" r="5"/><circle cx="214" cy="97" r="5"/><circle cx="214" cy="49" r="5"/>
+            </g>
+            <g text-anchor="middle"><text x="86" y="151">P₅ · |M| = 2</text><text x="256" y="151">C₆ · |I| = 2</text></g>
+          </svg>
+        </div>
+        <figcaption><span lang="en">Every maximal matching in P₅ has size two. Every maximal induced matching in C₆ also has size two.</span><span lang="tr">P₅’te her maksimal eşleme iki kenarlıdır. C₆’da her maksimal indüklenmiş eşleme de iki kenarlıdır.</span></figcaption>
+      </figure>
+      <p><span lang="en">A graph is equimatchable if all its inclusion-maximal matchings have the same size. For a well-indumatched graph the same condition applies to induced matchings, where no edge joins endpoints of distinct chosen edges. I study structural characterisations of these properties, including equimatchable bipartite graphs and well-indumatched pseudoforests.</span><span lang="tr">İçerme bakımından maksimal tüm eşlemeleri aynı büyüklükte olan çizgelere <i>equimatchable</i> denir. Aynı koşul indüklenmiş eşlemeler için geçerliyse çizge <i>well-indumatched</i> olarak adlandırılır. İndüklenmiş eşlemede seçili farklı kenarların uçları arasında bir kenar bulunmaz. Bu özellikleri iki parçalı çizgelerde ve her bileşeni en çok bir devir içeren çizgelerde inceliyorum.</span></p>
+    </div>
+    <div class="theme">
+      <h4><span lang="en">Domination and conflict-free colouring</span><span lang="tr">Baskınlık ve çatışmasız renklendirme</span></h4>
+      <figure>
+        <div class="theme-diagram">
+          <svg viewBox="0 0 360 174" aria-hidden="true">
+            <rect class="region" x="100" y="38" width="160" height="94" rx="28"/>
+            <path class="edge amber mark" d="M58 100L118 68M242 68L302 100"/>
+            <path class="edge" d="M118 68L180 100 242 68"/>
+            <g class="node">
+              <circle cx="58" cy="100" r="6"/><circle cx="118" cy="68" r="6"/>
+              <circle class="selected" cx="180" cy="100" r="7"/>
+              <circle cx="242" cy="68" r="6"/><circle cx="302" cy="100" r="6"/>
+            </g>
+            <g text-anchor="middle">
+              <text x="58" y="126">x</text><text x="118" y="56">u</text><text x="180" y="122">s</text>
+              <text x="242" y="56">v</text><text x="302" y="126">y</text>
+              <text x="180" y="25">N[S]</text><text x="180" y="154">S = {s}</text>
+            </g>
+          </svg>
+        </div>
+        <figcaption><span lang="en">The highlighted outer edges are dominated through u and v, which belong to the closed neighbourhood N[S].</span><span lang="tr">Vurgulanan dış kenarlar, kapalı komşuluk N[S] içindeki u ve v köşeleri üzerinden baskılanır.</span></figcaption>
+      </figure>
+      <p><span lang="en">A set S is vertex–edge dominating if every edge has an endpoint in the closed neighbourhood N[S]. In partial conflict-free open-neighbourhood colouring, each vertex has a colour that occurs exactly once among its neighbours, and some vertices may remain uncoloured. I study structural bounds and algorithms for these problems, including on convex bipartite graphs.</span><span lang="tr">Her kenarın en az bir ucu kapalı komşuluk N[S] içindeyse S bir köşe–kenar baskın kümedir. Kısmi çatışmasız açık komşuluk renklendirmesinde her köşenin komşuları arasında tam bir kez görünen bir renk bulunur. Bazı köşeler renksiz kalabilir. Konveks iki parçalı çizgeler de dahil olmak üzere çeşitli çizge sınıflarında bu problemler için sınırlar ve algoritmalar inceliyorum.</span></p>
+    </div>
+    <div class="theme">
+      <h4><span lang="en">Isolation and cycle covers</span><span lang="tr">Yalıtım ve devir örtüleri</span></h4>
+      <figure>
+        <div class="theme-diagram">
+          <svg viewBox="0 0 360 174" aria-hidden="true">
+            <path class="edge muted" d="M49 56H137V135H49ZM85 23H173V102H85ZM49 56L85 23M137 56L173 23M49 135L85 102"/>
+            <path class="edge amber mark" d="M49 56L85 23"/>
+            <path class="edge mint mark" d="M137 135L173 102"/>
+            <g class="node">
+              <circle class="selected" cx="49" cy="56" r="6"/><circle class="selected" cx="85" cy="23" r="6"/>
+              <circle class="removed" cx="137" cy="56" r="5"/><circle class="removed" cx="49" cy="135" r="5"/>
+              <circle class="removed" cx="173" cy="23" r="5"/><circle class="removed" cx="85" cy="102" r="5"/>
+              <circle class="retained" cx="137" cy="135" r="6"/><circle class="retained" cx="173" cy="102" r="6"/>
+            </g>
+            <path class="guide" d="M204 37V137"/>
+            <circle class="node selected" cx="225" cy="55" r="4"/>
+            <circle class="node removed" cx="225" cy="84" r="4"/>
+            <circle class="node retained" cx="225" cy="113" r="4"/>
+            <text x="238" y="60">S</text><text x="238" y="89">N[S] ∖ S</text><text x="238" y="118">Q₃ − N[S]</text>
+            <text x="93" y="155" text-anchor="middle">Q₃</text>
+          </svg>
+        </div>
+        <figcaption><span lang="en">In the cube Q₃, removing the closed neighbourhood of two adjacent vertices leaves just one edge.</span><span lang="tr">Küp çizgesi Q₃’te iki komşu köşenin kapalı komşuluğu çıkarılınca geriye tek bir kenar kalır.</span></figcaption>
+      </figure>
+      <p><span lang="en">A K<sub>1,2</sub>-isolating set S leaves a graph of maximum degree at most one after deleting N[S]. I study this parameter in triangle-free cubic graphs. In work on cycle covers, I look for disjoint cycles covering all vertices at minimum total cost, where each transition between consecutive edge colours carries a cost.</span><span lang="tr">S bir K<sub>1,2</sub>-yalıtan kümeyse N[S] silindikten sonra kalan çizgenin en büyük derecesi en çok birdir. Bu parametreyi üçgensiz kübik çizgelerde inceliyorum. Devir örtüleri üzerine çalışırken tüm köşeleri örten ve ardışık kenar renkleri arasındaki geçişlerin toplam maliyetini en aza indiren ayrık devirler arıyorum.</span></p>
+    </div>
+  </div>
+  <h3><span lang="en">Collaborators and colleagues</span><span lang="tr">Birlikte çalıştığım meslektaşlar</span></h3>
+  <ul class="co">
+    <li>
+      <b><a href="https://www.gtu.edu.tr/en/personel/1040/887900896/display.aspx">Prof. Dr. Didem Gözüpek</a></b>
+      <span><span lang="en"><a href="https://www.gtu.edu.tr/en/kategori/91/3/computer-engineering.aspx">Computer Engineering</a>, <a href="https://www.gtu.edu.tr/en">Gebze Technical University</a></span><span lang="tr"><a href="https://www.gtu.edu.tr/kategori/91/3/computer-engineering.aspx">Bilgisayar Mühendisliği</a>, <a href="https://www.gtu.edu.tr/">Gebze Teknik Üniversitesi</a></span></span>
+    </li>
+    <li>
+      <b><a href="https://www.gtu.edu.tr/en/personel/573/21919/display.aspx">Prof. Dr. Sibel Özkan</a></b>
+      <span><span lang="en"><a href="https://www.gtu.edu.tr/en/kategori/560/3/mathematics.aspx">Mathematics</a>, <a href="https://www.gtu.edu.tr/en">Gebze Technical University</a></span><span lang="tr"><a href="https://www.gtu.edu.tr/kategori/560/3/matematik.aspx">Matematik</a>, <a href="https://www.gtu.edu.tr/">Gebze Teknik Üniversitesi</a></span></span>
+    </li>
+    <li>
+      <b><a href="https://internet3.trincoll.edu/facProfiles/Default.aspx?fid=1480039"><span lang="en">Assoc. Prof. Dr.</span><span lang="tr">Doç. Dr.</span> Kirsti Kuenzel</a></b>
+      <span><span lang="en"><a href="https://www.trincoll.edu/mathematics/">Mathematics</a>, <a href="https://www.trincoll.edu/">Trinity College</a>, Hartford, USA</span><span lang="tr"><a href="https://www.trincoll.edu/mathematics/">Matematik</a>, <a href="https://www.trincoll.edu/">Trinity College</a>, Hartford, ABD</span></span>
+    </li>
+    <li>
+      <b><a href="https://www.gtu.edu.tr/personel/573/172192003/display.aspx">Dr. Fatih Yetgin</a></b>
+      <span><span lang="en"><a href="https://www.gtu.edu.tr/en/kategori/560/3/mathematics.aspx">Mathematics</a>, <a href="https://www.gtu.edu.tr/en">Gebze Technical University</a></span><span lang="tr"><a href="https://www.gtu.edu.tr/kategori/560/3/matematik.aspx">Matematik</a>, <a href="https://www.gtu.edu.tr/">Gebze Teknik Üniversitesi</a></span></span>
+    </li>
+    <li>
+      <b><a href="https://unisis.ege.edu.tr/researcher=gulnaz.boruzanli"><span lang="en">Assoc. Prof. Dr.</span><span lang="tr">Doç. Dr.</span> Gülnaz Boruzanlı Ekinci</a></b>
+      <span><span lang="en"><a href="https://matematik.ege.edu.tr/eng-2814/information.html">Mathematics</a>, <a href="https://www.ege.edu.tr/homepage.html">Ege University</a></span><span lang="tr"><a href="https://matematik.ege.edu.tr/tr-/anasayfa.html">Matematik</a>, <a href="https://www.ege.edu.tr/">Ege Üniversitesi</a></span></span>
+    </li>
+    <li>
+      <b><a href="https://websoftik.com/">Dr. Harun Büyükçolak</a></b>
+      <span><span lang="en"><a href="https://end.itu.edu.tr/en/">Industrial Engineering</a>, <a href="https://www.itu.edu.tr/en">Istanbul Technical University (ITU)</a></span><span lang="tr"><a href="https://end.itu.edu.tr/">Endüstri Mühendisliği</a>, <a href="https://www.itu.edu.tr/">İstanbul Teknik Üniversitesi (İTÜ)</a></span></span>
+    </li>
+  </ul>
+  <h3><span lang="en">Students</span><span lang="tr">Öğrenciler</span></h3>
+  <ul class="co">
+    <li><b>Hatice Şanlı Ağbaht</b><span><span lang="en">Master’s student, Ege University</span><span lang="tr">Yüksek lisans öğrencisi, Ege Üniversitesi</span></span></li>
+    <li><b>Bahtınur Şener</b><span><span lang="en">Master’s student, Ege University</span><span lang="tr">Yüksek lisans öğrencisi, Ege Üniversitesi</span></span></li>
+  </ul>
+  <div class="open"><p><span lang="en">Working on a graph problem? <a href="#contact">Send it my way</a>. A proof is optional.</span><span lang="tr">Üzerinde düşündüğünüz bir çizge problemi varsa <a href="#contact">yazın</a>. Çözümü de göndermek şart değil.</span></p></div>
+</div></section>
+
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+.filters button{font:500 15px Figtree,sans-serif;min-height:44px;padding:0 18px;border:1px solid var(--rule);border-radius:22px;background:transparent;color:var(--soft);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.list li{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:2px 18px;padding:16px 0;border-bottom:1px solid var(--rule)}
+.list .y{font:400 22px "Instrument Serif",Georgia,serif;color:var(--acc);font-variant-numeric:tabular-nums}
+.list b{font-weight:600;font-size:17.5px;line-height:1.35;display:block}
+.list .a{display:block;font-size:15.5px}
+.list .v{display:block;color:var(--soft);font-size:15.5px}
+.list .funding{display:block;color:var(--soft);font-size:14px;margin-top:4px}
+.tag{font-size:12.5px;font-weight:600;padding:2px 9px;border-radius:10px;background:var(--tint);color:var(--ink);white-space:nowrap;margin-left:6px}
+@media(max-width:520px){.list li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="view" id="v-publications"><div class="wrap">
+  <h2><span lang="en">Publications and talks</span><span lang="tr">Yayınlar ve bildiriler</span></h2>
+  <p class="sub" style="margin-bottom:0"><span lang="en">Also on</span><span lang="tr">Ayrıca:</span> <a href="https://scholar.google.com/citations?user=jy2bDhIAAAAJ">Google Scholar</a> · <a href="https://orcid.org/0000-0001-9591-8671">ORCID</a> · <a href="https://www.researchgate.net/profile/Yasemin-Bueyuekcolak-2">ResearchGate</a> · <a href="https://arxiv.org/search/math?searchtype=author&amp;query=B%C3%BCy%C3%BCk%C3%A7olak%2C+Y">arXiv</a></p>
+  <div class="filters" id="pf">
+    <button type="button" data-f="all" aria-pressed="true"><span lang="en">All</span><span lang="tr">Tümü</span></button>
+    <button type="button" data-f="art" aria-pressed="false"><span lang="en">Articles</span><span lang="tr">Makaleler</span></button>
+    <button type="button" data-f="talk" aria-pressed="false"><span lang="en">Conference talks</span><span lang="tr">Konferans bildirileri</span></button>
+  </div>
+  <div data-k="art">
+    <h3><span lang="en">Articles</span><span lang="tr">Makaleler</span></h3>
+    <ol class="list">
+      <li><span class="y">2026</span><div><b>Girth bounds for well-ve-covered graphs</b><span class="a">Y. Büyükçolak, K. Kuenzel</span><span class="v"><a href="https://arxiv.org/abs/2612.08962">arXiv:2612.08962</a><span class="tag"><span lang="en">submitted</span><span lang="tr">değerlendirmede</span></span></span>
+        <span class="funding"><span lang="en">Funding</span><span lang="tr">Destek</span> · <a href="#project-126F284">TÜBİTAK 3501 · 126F284</a></span>
+      </div></li>
+      <li><span class="y">2026</span><div><b>K<sub>1,2</sub>-isolation in triangle-free cubic graphs</b><span class="a">Y. Büyükçolak, F. Yetgin</span><span class="v"><a href="https://arxiv.org/abs/2611.39474">arXiv:2611.39474</a><span class="tag"><span lang="en">submitted</span><span lang="tr">değerlendirmede</span></span></span>
+        <span class="funding"><span lang="en">Funding</span><span lang="tr">Destek</span> · <a href="#project-126F284">TÜBİTAK 3501 · 126F284</a></span>
+      </div></li>
+      <li><span class="y">2026</span><div><b>Properly colored Hamiltonian paths in edge-colored complete bipartite graphs</b><span class="a">Y. Büyükçolak, F. Yetgin</span><span class="v"><a href="https://arxiv.org/abs/2611.38955">arXiv:2611.38955</a><span class="tag"><span lang="en">submitted</span><span lang="tr">değerlendirmede</span></span></span>
+        <span class="funding"><span lang="en">Funding</span><span lang="tr">Destek</span> · <a href="#project-124F435">TÜBİTAK 1002 · 124F435</a></span>
+      </div></li>
+      <li><span class="y">2026</span><div><b>Properly colored Hamiltonian paths in edge-colored complete bipartite graphs without monochromatic and semi-monochromatic C<sub>4</sub></b><span class="a">Y. Büyükçolak, F. Yetgin</span><span class="v"><em>Discrete Applied Mathematics</em> 393, 73–81 · <a href="https://doi.org/10.1016/j.dam.2026.06.014">doi:10.1016/j.dam.2026.06.014</a></span>
+        <span class="funding"><span lang="en">Funding</span><span lang="tr">Destek</span> · <a href="#project-124F435">TÜBİTAK 1002 · 124F435</a></span>
+      </div></li>
+      <li><span class="y">2026</span><div><b>Well-ve-dominated graphs</b><span class="a">Y. Büyükçolak</span><span class="v"><a href="https://arxiv.org/abs/2512.12231v2">arXiv:2512.12231</a><span class="tag"><span lang="en">submitted</span><span lang="tr">değerlendirmede</span></span></span>
+        <span class="funding"><span lang="en">Funding</span><span lang="tr">Destek</span> · <a href="#project-126F284">TÜBİTAK 3501 · 126F284</a></span>
+      </div></li>
+      <li><span class="y">2026</span><div><b>Properly colored Hamiltonian paths in 2-edge-colored complete bipartite graphs</b><span class="a">Y. Büyükçolak</span><span class="v"><em>Hacettepe Journal of Mathematics and Statistics</em> · <a href="https://doi.org/10.15672/hujms.1797958">doi:10.15672/hujms.1797958</a><span class="tag"><span lang="en">online first</span><span lang="tr">erken görünüm</span></span></span>
+        <span class="funding"><span lang="en">Funding</span><span lang="tr">Destek</span> · <a href="#project-124F435">TÜBİTAK 1002 · 124F435</a></span>
+      </div></li>
+      <li><span class="y">2025</span><div><b>Linear time algorithm for the vertex-edge domination problem in convex bipartite graphs</b><span class="a">Y. Büyükçolak</span><span class="v"><em>Discrete Optimization</em> 55, 100877 · <a href="https://doi.org/10.1016/j.disopt.2024.100877">doi:10.1016/j.disopt.2024.100877</a></span></div></li>
+      <li><span class="y">2025</span><div><b>Well-indumatched pseudoforests</b><span class="a">Y. Büyükçolak, D. Gözüpek, S. Özkan</span><span class="v"><em>Discrete Applied Mathematics</em> 361, 85–102 · <a href="https://doi.org/10.1016/j.dam.2024.09.018">doi:10.1016/j.dam.2024.09.018</a></span></div></li>
+      <li><span class="y">2023</span><div><b>Equimatchable bipartite graphs</b><span class="a">Y. Büyükçolak, D. Gözüpek, S. Özkan</span><span class="v"><em>Discussiones Mathematicae Graph Theory</em> 43(1), 77–94 · <a href="https://doi.org/10.7151/dmgt.2356">doi:10.7151/dmgt.2356</a></span>
+        <span class="funding"><span lang="en">Funding</span><span lang="tr">Destek</span> · <a href="#project-118E799">TÜBİTAK 1001 · 118E799</a></span>
+      </div></li>
+      <li><span class="y">2022</span><div><b>Triangle-free equimatchable graphs</b><span class="a">Y. Büyükçolak, S. Özkan, D. Gözüpek</span><span class="v"><em>Journal of Graph Theory</em> 99(3), 461–484 · <a href="https://doi.org/10.1002/jgt.22750">doi:10.1002/jgt.22750</a></span>
+        <span class="funding"><span lang="en">Funding</span><span lang="tr">Destek</span> · <a href="#project-118E799">TÜBİTAK 1001 · 118E799</a></span>
+      </div></li>
+      <li><span class="y">2019</span><div><b>Minimum reload cost cycle cover in complete graphs</b><span class="a">Y. Büyükçolak, D. Gözüpek, S. Özkan</span><span class="v"><em>Networks</em> 74(3), 274–286 · <a href="https://doi.org/10.1002/net.21884">doi:10.1002/net.21884</a></span>
+        <span class="funding"><span lang="en">Funding</span><span lang="tr">Destek</span> · <a href="#project-114E731">TÜBİTAK–CNRS · 114E731</a></span>
+      </div></li>
+      <li><span class="y">2019</span><div><b>On one extension of Dirac's theorem on Hamiltonicity</b><span class="a">Y. Büyükçolak, D. Gözüpek, S. Özkan, M. Shalom</span><span class="v"><em>Discrete Applied Mathematics</em> 252, 10–16 · <a href="https://doi.org/10.1016/j.dam.2017.01.011">doi:10.1016/j.dam.2017.01.011</a></span>
+        <span class="funding"><span lang="en">Funding</span><span lang="tr">Destek</span> · <a href="#project-114E731">TÜBİTAK–CNRS · 114E731</a></span>
+      </div></li>
+    </ol>
+  </div>
+  <div data-k="talk">
+    <h3><span lang="en">Conference talks</span><span lang="tr">Konferans bildirileri</span></h3>
+    <ol class="list">
+      <li><span class="y">2026</span><div>
+        <b>Girth bounds for well-ve-dominated graphs</b><span class="a">Y. Büyükçolak</span>
+        <span class="v">Workshop on Graph Theory and Its Applications (WGT XIII) · <span lang="en">16 October, Boğaziçi University, İstanbul</span><span lang="tr">16 Ekim, Boğaziçi Üniversitesi, İstanbul</span> · <a href="https://bilmuh.gtu.edu.tr/~dgozupek/wgt2026/Program-WGT-2026.pdf#page=1"><span lang="en">Programme</span><span lang="tr">Program</span></a> · <a href="https://bilmuh.gtu.edu.tr/~dgozupek/wgt2026/AbstractBooklet-WGT-2026.pdf#page=8"><span lang="en">Abstract</span><span lang="tr">Özet</span></a></span>
+      </div></li>
+      <li><span class="y">2025</span><div>
+        <b>Properly colored Hamiltonian paths in edge-colored complete bipartite graphs without monochromatic and semi-monochromatic C<sub>4</sub></b>
+        <span class="a">Y. Büyükçolak, F. Yetgin</span>
+        <span class="v">Workshop on Graph Theory and Its Applications (WGT XII) · <span lang="en">24 October, Boğaziçi University, İstanbul</span><span lang="tr">24 Ekim, Boğaziçi Üniversitesi, İstanbul</span> · <a href="https://bilmuh.gtu.edu.tr/~dgozupek/wgt2025/Program-WGT-2025.pdf#page=1"><span lang="en">Programme</span><span lang="tr">Program</span></a> · <a href="https://bilmuh.gtu.edu.tr/~dgozupek/wgt2025/AbstractBooklet-WGT-2025.pdf#page=7"><span lang="en">Abstract</span><span lang="tr">Özet</span></a></span>
+      </div></li>
+      <li><span class="y">2025</span><div>
+        <b>Properly colored Hamiltonian paths in 2-edge-colored complete bipartite graphs</b>
+        <span class="a">Y. Büyükçolak</span>
+        <span class="v">International Conference on Mathematics and Computers with Applications (MCWA) · <span lang="en">16–18 July 2025, Marmara University, Istanbul · Online presentation</span><span lang="tr">16–18 Temmuz 2025, Marmara Üniversitesi, İstanbul · Çevrimiçi sunum</span> · <a href="https://drive.google.com/file/d/1CeKrn6SpfCN8onKMkfjxlCjOeefc1-x_/view?usp=sharing#page=322"><span lang="en">Abstract book, p. 306</span><span lang="tr">Özet kitabı, s. 306</span></a></span>
+      </div></li>
+      <li><span class="y">2025</span><div>
+        <b>Kenar renkli iki parçalı tam çizgelerde bazı özel koşullar altında düzgün renklendirilmiş Hamilton yolu bulma</b>
+        <span class="a">F. Yetgin, Y. Büyükçolak</span>
+        <span class="v"><span lang="en">37th National Mathematics Symposium, Antalya</span><span lang="tr">37. Ulusal Matematik Sempozyumu, Antalya</span> · <a href="https://www.ums2025.org/docs/ums2025_kitap.pdf#page=76"><span lang="en">Abstract book, p. 64</span><span lang="tr">Özet kitabı, s. 64</span></a></span>
+        <span class="funding"><span lang="en">Funding</span><span lang="tr">Destek</span> · <a href="#project-124F435">TÜBİTAK 1002 · 124F435</a></span>
+      </div></li>
+      <li><span class="y">2023</span><div><b>Properly colored Hamiltonian paths in 2-edge-colored bipartite graphs</b><span class="a">Y. Büyükçolak</span>
+        <span class="v">Workshop on Graph Theory and Its Applications (WGT XI) · <span lang="en">10 November, Boğaziçi University, İstanbul</span><span lang="tr">10 Kasım, Boğaziçi Üniversitesi, İstanbul</span> · <a href="https://bilmuh.gtu.edu.tr/~dgozupek/wgt2023/Program-WGT-2023.pdf#page=1"><span lang="en">Programme</span><span lang="tr">Program</span></a></span>
+      </div></li>
+      <li><span class="y">2022</span><div><b>Properly colored Hamiltonian paths in edge-colored complete bipartite graphs</b>
+        <span class="a">Y. Büyükçolak</span>
+        <span class="v">Workshop on Graph Theory and Its Applications (WGT X) · <span lang="en">14 October, Boğaziçi University, İstanbul</span><span lang="tr">14 Ekim, Boğaziçi Üniversitesi, İstanbul</span> · <a href="https://bilmuh.gtu.edu.tr/~dgozupek/wgt2022/WGT-2022-Program.pdf#page=1"><span lang="en">Programme</span><span lang="tr">Program</span></a></span>
+      </div></li>
+      <li><span class="y">2022</span><div><b>Well-indumatched pseudoforests</b>
+        <span class="a">Y. Büyükçolak, D. Gözüpek, S. Özkan</span>
+        <span class="v">27th International Conference on Applications of Computer Algebra (ACA), Kocaeli · <a href="https://web.archive.org/web/20221208102332id_/https://scale.gtu.edu.tr/files/aca_book.pdf#page=99"><span lang="en">Abstract book, p. 99</span><span lang="tr">Özet kitabı, s. 99</span></a></span>
+      </div></li>
+      <li><span class="y">2019</span><div><b>Edge-critical equimatchable bipartite graphs</b><span class="a">Y. Büyükçolak, D. Gözüpek, S. Özkan</span><span class="v">8th International Conference on Mathematical Aspects of Computer and Information Sciences (MACIS), Gebze, 280–287 · <a href="https://doi.org/10.1007/978-3-030-43120-4_21"><span lang="en">Proceedings</span><span lang="tr">Bildiri kitabı</span></a></span>
+      </div></li>
+      <li><span class="y">2016</span><div><b>Minimum reload cost cycle cover in complete graphs</b>
+        <span class="a">Y. Büyükçolak, D. Gözüpek, S. Özkan</span>
+        <span class="v">3rd İstanbul Design Theory, Graph Theory and Combinatorics Workshop, İstanbul · <a href="https://web.archive.org/web/20160616202406id_/http://home.ku.edu.tr/~eyazici/Research/Design2016/conference-program.htm"><span lang="en">Workshop programme</span><span lang="tr">Çalıştay programı</span></a></span>
+      </div></li>
+      <li><span class="y">2015</span><div><b>Extension of Dirac’s theorem on Hamiltonicity</b><span class="a">Y. Büyükçolak</span>
+        <span class="v">Workshop on Graph Theory and Its Applications V · <span lang="en">27 November, İstanbul Center for Mathematical Sciences</span><span lang="tr">27 Kasım, İstanbul Matematiksel Bilimler Merkezi</span> · <a href="https://its.yasar.edu.tr/wp-content/uploads/2015/12/Program-_-Workshop-on-Graph-Theory-and-Its-Applications-V.pdf#page=1"><span lang="en">Programme</span><span lang="tr">Program</span></a></span>
+      </div></li>
+      <li><span class="y">2015</span><div><b>Extension of Dirac's theorem on Hamiltonicity</b><span class="a">Y. Büyükçolak, D. Gözüpek, S. Özkan</span><span class="v">13th Cologne-Twente Workshop on Graphs and Combinatorial Optimization (CTW), İstanbul, 149–152 · <a href="https://bilmuh.gtu.edu.tr/~dgozupek/Gozupek_CTW15_Hamiltonian.pdf#page=1">PDF</a></span>
+        <span class="funding"><span lang="en">Funding</span><span lang="tr">Destek</span> · <a href="#project-113E567">TÜBİTAK 3501 · 113E567</a></span>
+      </div></li>
+    </ol>
+  </div>
+</div></section>
+
+<style>
+#v-projects > .wrap > .sub{max-width:none}
+.pj{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px;margin-top:22px}
+.card{background:var(--tint);border-radius:16px;padding:22px;display:grid;gap:10px;align-content:start}
+.card .k{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14.5px;color:var(--soft)}
+.card .k b{color:var(--acc);font-weight:600}
+.card h4{font:400 25px/1.12 "Instrument Serif",Georgia,serif;margin:0}
+.card p{margin:0;font-size:15px;color:var(--soft)}
+.card .project-start{font-size:15px;color:var(--soft)}
+.card p.sum{color:var(--ink);font-size:16px;max-width:75ch}
+.card.full{grid-column:1/-1}
+.card.past{background:transparent;border:1px solid var(--rule)}
+.card.past .k b{color:var(--soft)}
+.card.past h4{font-size:22px}
+.card[id]{scroll-margin-top:70px}
+.card .k a{color:inherit}
+.card .outputs{padding-top:10px;border-top:1px solid var(--rule)}
+.card .outputs p{color:var(--ink);font-weight:600}
+.card .outputs ul{margin:5px 0 0;padding-inline-start:1.2em;font-size:15px}
+.card .outputs li+li{margin-top:4px}
+.card .outputs .kind{color:var(--soft)}
+.card .outputs .related{display:block;color:var(--soft);font-size:14px}
+</style>
+<section class="view" id="v-projects"><div class="wrap">
+  <h2><span lang="en">Projects</span><span lang="tr">Projeler</span></h2>
+  <p class="sub"><span lang="en">Research projects funded by TÜBİTAK, the Scientific and Technological Research Council of Türkiye.</span><span lang="tr">TÜBİTAK tarafından desteklenen araştırma projeleri.</span></p>
+  <h3><span lang="en">Ongoing projects</span><span lang="tr">Süren projeler</span></h3>
+  <div class="pj" id="ongoing-projects" style="grid-template-columns:minmax(0,1fr)">
+    <div class="card" id="project-126F284">
+      <div class="k"><b>TÜBİTAK 3501 Career · <a href="https://www.gtu.edu.tr/personel/573/14219019/display.aspx">126F284</a></b><span>2026–2029</span></div>
+      <h4>A structural and algorithmic study of vertex–edge domination in graphs</h4>
+      <p class="sum"><span lang="en">The project studies the structure and complexity of vertex–edge domination and related isolation parameters. It develops structural characterisations and efficient algorithms on subclasses of bipartite and chordal graphs, studies graphs whose minimal vertex–edge dominating sets are all the same size, and builds a framework for liar's vertex–edge domination.</span><span lang="tr">Proje, köşe–kenar baskınlığının ve ilişkili yalıtım parametrelerinin yapısını ve algoritmik karmaşıklığını inceliyor. İki parçalı ve kirişli çizgelerin alt sınıfları için yapısal karakterizasyonlar ve etkin algoritmalar geliştiriyor. Tüm minimal köşe–kenar baskın kümeleri aynı büyüklükte olan çizgeleri ve yalancı köşe–kenar baskınlığı için kuramsal bir çerçeveyi ele alıyor.</span></p>
+      <p><span lang="en">Principal investigator · 36 months · with Assoc. Prof. Dr. Gülnaz Boruzanlı Ekinci (Ege University) and Assoc. Prof. Dr. Kirsti Kuenzel (Trinity College)</span><span lang="tr">Yürütücü · 36 ay · Doç. Dr. Gülnaz Boruzanlı Ekinci (Ege Üniversitesi) ve Doç. Dr. Kirsti Kuenzel (Trinity College) ile</span></p>
+      <div class="outputs">
+        <p><span lang="en">arXiv preprints</span><span lang="tr">arXiv ön baskıları</span></p>
+        <ul>
+          <li><a href="https://arxiv.org/abs/2512.12231v2">Well-ve-dominated graphs</a></li>
+          <li><a href="https://arxiv.org/abs/2612.08962">Girth bounds for well-ve-covered graphs</a></li>
+          <li><a href="https://arxiv.org/abs/2611.39474">K<sub>1,2</sub>-isolation in triangle-free cubic graphs</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div id="upcoming-projects">
+    <h3><span lang="en">Upcoming projects</span><span lang="tr">Yaklaşan projeler</span></h3>
+    <div class="pj">
+      <div class="card" id="project-126F399">
+        <div class="k"><b>TÜBİTAK 1002 · 126F399</b><span>2026–2027</span></div>
+        <h4>Partial conflict-free open-neighborhood coloring on convex bipartite graphs</h4>
+        <div class="project-start"><span lang="en">Start date</span><span lang="tr">Başlangıç tarihi</span> · <time datetime="2026-12-15"><span lang="en">15 December 2026</span><span lang="tr">15 Aralık 2026</span></time></div>
+        <p class="sum"><span lang="en">In a conflict-free colouring every vertex must see some colour exactly once in its open neighbourhood, and some vertices may stay uncoloured. General bipartite graphs can need unboundedly many colours, while biconvex bipartite graphs never need more than two. The project studies the boundary class between them, convex bipartite graphs: colour bounds, characterisations of the one- and two-colour cases, and exact algorithms or hardness results.</span><span lang="tr">Çatışmasız renklendirmede her köşe, açık komşuluğunda en az bir rengi tam olarak bir kez görmelidir; bazı köşeler renksiz kalabilir. Genel iki parçalı çizgelerde gereken renk sayısı sınırsız büyüyebilirken, bikonveks iki parçalı çizgelerde iki renk her zaman yeter. Proje bu ikisi arasındaki sınır sınıfı olan konveks iki parçalı çizgeleri inceliyor: renk sınırları, bir ve iki renkli durumların karakterizasyonu ve kesin algoritmalar ya da zorluk sonuçları.</span></p>
+        <p><span lang="en">Principal investigator · 12 months</span><span lang="tr">Yürütücü · 12 ay</span></p>
+      </div>
+    </div>
+  </div>
+  <h3><span lang="en">Past projects</span><span lang="tr">Tamamlanan projeler</span></h3>
+  <div class="pj">
+    <div class="card past full" id="project-124F435">
+      <div class="k"><b>TÜBİTAK 1002 · <a href="https://www.gtu.edu.tr/fileman/Files/UserFiles/sgdb/2025%20Y%C4%B1l%C4%B1%20%C4%B0dare%20Faaliyet%20Raporu.pdf#page=79">124F435</a></b><span>2025–2026</span></div>
+      <h4>Properly colored Hamiltonian paths in edge-colored complete bipartite graphs</h4>
+      <p class="sum"><span lang="en">The project studied when an edge-coloured complete bipartite graph contains a Hamiltonian path whose consecutive edges have different colours. It led to two journal articles, a preprint, and two conference presentations.</span><span lang="tr">Kenar renkli bir tam iki parçalı çizgenin, ardışık kenarları farklı renkte olan bir Hamilton yolunu ne zaman içerdiği incelendi. Projeden iki dergi makalesi, bir ön baskı ve iki konferans sunumu çıktı.</span></p>
+      <p><span lang="en">Principal investigator · 12 months</span><span lang="tr">Yürütücü · 12 ay</span></p>
+      <div class="outputs">
+        <p><span lang="en">Publications</span><span lang="tr">Yayınlar</span></p>
+        <ul>
+          <li>
+            <a href="https://doi.org/10.15672/hujms.1797958">Properly colored Hamiltonian paths in 2-edge-colored complete bipartite graphs</a> <span class="kind">· <em>Hacettepe Journal of Mathematics and Statistics</em></span>
+            <span class="related"><a href="https://drive.google.com/file/d/1CeKrn6SpfCN8onKMkfjxlCjOeefc1-x_/view?usp=sharing#page=322">MCWA 2025</a> · <span lang="en">International conference, 16–18 July 2025 · Online presentation hosted by Marmara University, Istanbul</span><span lang="tr">Uluslararası konferans, 16–18 Temmuz 2025 · Marmara Üniversitesi ev sahipliğinde çevrimiçi sunum, İstanbul</span></span>
+          </li>
+          <li>
+            <a href="https://doi.org/10.1016/j.dam.2026.06.014">Properly colored Hamiltonian paths in edge-colored complete bipartite graphs without monochromatic and semi-monochromatic C<sub>4</sub></a> <span class="kind">· <em>Discrete Applied Mathematics</em></span>
+            <span class="related"><a href="https://www.ums2025.org/docs/ums2025_kitap.pdf#page=76"><span lang="en">Related conference abstract at UMS 2025</span><span lang="tr">UMS 2025’teki ilgili bildiri özeti</span></a></span>
+          </li>
+          <li><a href="https://arxiv.org/abs/2611.38955">Properly colored Hamiltonian paths in edge-colored complete bipartite graphs</a> <span class="kind">· <span lang="en">Preprint</span><span lang="tr">Ön baskı</span></span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="card past" id="project-118E799">
+      <div class="k"><b>TÜBİTAK 1001 · <a href="https://www.gtu.edu.tr/kategori/2587/0/display.aspx">118E799</a></b><span>2019–2021</span></div>
+      <h4>Domination and total domination in graphs</h4>
+      <p><span lang="en">Scholar · PI: Prof. Dr. Didem Gözüpek</span><span lang="tr">Bursiyer · Yürütücü: Prof. Dr. Didem Gözüpek</span></p>
+      <div class="outputs">
+        <p><span lang="en">Publications</span><span lang="tr">Yayınlar</span></p>
+        <ul>
+          <li>
+            <a href="https://doi.org/10.7151/dmgt.2356">Equimatchable bipartite graphs</a>
+            <span class="related"><a href="https://doi.org/10.1007/978-3-030-43120-4_21"><span lang="en">Preliminary version at MACIS 2019</span><span lang="tr">MACIS 2019’daki ön sürüm</span></a></span>
+          </li>
+          <li><a href="https://doi.org/10.1002/jgt.22750">Triangle-free equimatchable graphs</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="card past" id="project-114E731">
+      <div class="k"><b>TÜBİTAK–CNRS · <a href="https://www.gtu.edu.tr/kategori/2587/0/display.aspx">114E731</a></b><span>2015–2017</span></div>
+      <h4><span lang="en">Reload cost concept in graph theory: A combinatorial analysis</span><span lang="tr">Çizge kuramında yeniden yükleme maliyeti kavramı ve kombinatorik analizi</span></h4>
+      <p><span lang="en">Türkiye–France bilateral project led by Prof. Dr. Didem Gözüpek</span><span lang="tr">Prof. Dr. Didem Gözüpek’in yürüttüğü Türkiye–Fransa ikili iş birliği projesi</span></p>
+      <div class="outputs">
+        <p><span lang="en">Publications</span><span lang="tr">Yayınlar</span></p>
+        <ul>
+          <li><a href="https://doi.org/10.1002/net.21884">Minimum reload cost cycle cover in complete graphs</a></li>
+          <li><a href="https://doi.org/10.1016/j.dam.2017.01.011">On one extension of Dirac's theorem on Hamiltonicity</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="card past" id="project-114E245">
+      <div class="k"><b>TÜBİTAK 1001 · <a href="https://www.gtu.edu.tr/kategori/2587/0/display.aspx">114E245</a></b><span>2017</span></div>
+      <h4>Energy efficiency and fairness for resource management in federated software defined networks</h4>
+      <p><span lang="en">Scholar · PI: Prof. Dr. Didem Gözüpek</span><span lang="tr">Bursiyer · Yürütücü: Prof. Dr. Didem Gözüpek</span></p>
+    </div>
+    <div class="card past" id="project-113E567">
+      <div class="k"><b>TÜBİTAK 3501 Career · <a href="https://www.gtu.edu.tr/kategori/2587/0/display.aspx">113E567</a></b><span>2014–2017</span></div>
+      <h4>Resource allocation and routing for green networks</h4>
+      <p><span lang="en">Scholar · PI: Prof. Dr. Didem Gözüpek</span><span lang="tr">Bursiyer · Yürütücü: Prof. Dr. Didem Gözüpek</span></p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.courses{margin-top:22px;border-top:1px solid var(--rule);max-width:820px}
+.course{border-bottom:1px solid var(--rule)}
+.course b{font:400 27px/1.15 "Instrument Serif",Georgia,serif}
+.course summary,.course.plain{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 4px;min-height:60px}
+.course summary{cursor:pointer;list-style:none}
+.course summary::-webkit-details-marker{display:none}
+.course summary i{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--rule);position:relative}
+.course summary i::before,.course summary i::after{content:"";position:absolute;left:8px;right:8px;top:14px;height:2px;background:var(--acc);border-radius:2px;transition:transform .2s}
+.course summary i::after{transform:rotate(90deg)}
+.course[open] summary i::after{transform:rotate(0)}
+.course summary:hover b{color:var(--acc)}
+.course summary b{margin-right:auto}
+.course ol{margin:0;padding:0 4px 20px 26px;color:var(--soft);columns:2;column-gap:40px}
+.course ol li{padding:3px 0;break-inside:avoid}
+@media(max-width:600px){.course ol{columns:1}.course b{font-size:23px}}
+</style>
+<section class="view" id="v-teaching"><div class="wrap">
+  <h2><span lang="en">Teaching</span><span lang="tr">Dersler</span></h2>
+  <p class="lead"><span lang="en">I teach analysis, linear algebra and differential equations. If you thought integrals ended with Analysis 1, have a look at the topics for Analysis 2.</span><span lang="tr">Analiz, lineer cebir ve diferansiyel denklemler anlatıyorum. İntegrallerin Analiz 1’de bittiğini düşünüyorsanız Analiz 2’nin konu listesine bir göz atın.</span></p>
+  <div class="courses">
+    <details class="course"><summary><b><span lang="en">Calculus 1 / Analysis 1</span><span lang="tr">Matematik 1 / Analiz 1</span></b><i aria-hidden="true"></i></summary><ol><li><span lang="en">Functions and their graphs</span><span lang="tr">Fonksiyonlar ve grafikleri</span></li><li><span lang="en">Limits and continuity</span><span lang="tr">Limit ve süreklilik</span></li><li><span lang="en">The derivative and differentiation rules</span><span lang="tr">Türev ve türev alma kuralları</span></li><li><span lang="en">Chain rule and implicit differentiation</span><span lang="tr">Zincir kuralı ve kapalı türev</span></li><li><span lang="en">Exponential, logarithmic and inverse trigonometric functions</span><span lang="tr">Üstel, logaritmik ve ters trigonometrik fonksiyonlar</span></li><li><span lang="en">Extreme values, the Mean Value Theorem and curve sketching</span><span lang="tr">Ekstremum değerler, Ortalama Değer Teoremi ve eğri çizimi</span></li><li><span lang="en">Optimization and L'Hôpital's rule</span><span lang="tr">Optimizasyon ve L'Hôpital kuralı</span></li><li><span lang="en">The definite integral and the Fundamental Theorem of Calculus</span><span lang="tr">Belirli integral ve Kalkülüsün Temel Teoremi</span></li><li><span lang="en">Applications of integration: area, volume and arc length</span><span lang="tr">İntegralin uygulamaları: alan, hacim ve yay uzunluğu</span></li></ol></details>
+    <details class="course"><summary><b><span lang="en">Calculus 2 / Analysis 2</span><span lang="tr">Matematik 2 / Analiz 2</span></b><i aria-hidden="true"></i></summary><ol><li><span lang="en">Techniques of integration</span><span lang="tr">İntegral alma teknikleri</span></li><li><span lang="en">Improper integrals</span><span lang="tr">Has olmayan integraller</span></li><li><span lang="en">Sequences and infinite series</span><span lang="tr">Diziler ve sonsuz seriler</span></li><li><span lang="en">Convergence tests</span><span lang="tr">Yakınsaklık testleri</span></li><li><span lang="en">Power series, Taylor and Maclaurin series</span><span lang="tr">Kuvvet serileri, Taylor ve Maclaurin serileri</span></li><li><span lang="en">Vectors and the geometry of space</span><span lang="tr">Vektörler ve uzay geometrisi</span></li><li><span lang="en">Functions of several variables: limits and continuity</span><span lang="tr">Çok değişkenli fonksiyonlar: limit ve süreklilik</span></li><li><span lang="en">Partial derivatives, gradient, extrema and Lagrange multipliers</span><span lang="tr">Kısmi türevler, gradyan, ekstremumlar ve Lagrange çarpanları</span></li><li><span lang="en">Double and triple integrals</span><span lang="tr">İki ve üç katlı integraller</span></li></ol></details>
+    <details class="course"><summary><b><span lang="en">Linear Algebra</span><span lang="tr">Lineer Cebir</span></b><i aria-hidden="true"></i></summary><ol><li><span lang="en">Systems of linear equations and Gaussian elimination</span><span lang="tr">Lineer denklem sistemleri ve Gauss eliminasyonu</span></li><li><span lang="en">Matrices and matrix operations</span><span lang="tr">Matrisler ve matris işlemleri</span></li><li><span lang="en">Inverse matrices</span><span lang="tr">Ters matrisler</span></li><li><span lang="en">Determinants</span><span lang="tr">Determinantlar</span></li><li><span lang="en">Vector spaces and subspaces</span><span lang="tr">Vektör uzayları ve alt uzaylar</span></li><li><span lang="en">Linear independence, basis and dimension</span><span lang="tr">Lineer bağımsızlık, taban ve boyut</span></li><li><span lang="en">Linear transformations</span><span lang="tr">Lineer dönüşümler</span></li><li><span lang="en">Eigenvalues, eigenvectors and diagonalization</span><span lang="tr">Özdeğerler, özvektörler ve köşegenleştirme</span></li><li><span lang="en">Inner product spaces and Gram–Schmidt orthogonalization</span><span lang="tr">İç çarpım uzayları ve Gram–Schmidt dikleştirmesi</span></li></ol></details>
+    <details class="course"><summary><b><span lang="en">Differential Equations</span><span lang="tr">Diferansiyel Denklemler</span></b><i aria-hidden="true"></i></summary><ol><li><span lang="en">Basic concepts and classification</span><span lang="tr">Temel kavramlar ve sınıflandırma</span></li><li><span lang="en">First-order equations: separable, linear and exact</span><span lang="tr">Birinci mertebeden denklemler: ayrılabilir, lineer ve tam</span></li><li><span lang="en">Modelling with first-order equations</span><span lang="tr">Birinci mertebeden denklemlerle modelleme</span></li><li><span lang="en">Second-order linear equations with constant coefficients</span><span lang="tr">Sabit katsayılı ikinci mertebeden lineer denklemler</span></li><li><span lang="en">Undetermined coefficients and variation of parameters</span><span lang="tr">Belirsiz katsayılar ve parametrelerin değişimi</span></li><li><span lang="en">Higher-order linear equations</span><span lang="tr">Yüksek mertebeden lineer denklemler</span></li><li><span lang="en">Series solutions</span><span lang="tr">Seri çözümleri</span></li><li><span lang="en">The Laplace transform</span><span lang="tr">Laplace dönüşümü</span></li><li><span lang="en">Systems of linear differential equations</span><span lang="tr">Lineer diferansiyel denklem sistemleri</span></li></ol></details>
+  </div>
+  <div class="open"><p><span lang="en"><strong>For students.</strong> If you are curious about graph theory, looking for a project topic, or thinking about graduate study, you are welcome to <a href="#contact">write to me</a>.</span><span lang="tr"><strong>Öğrenciler için.</strong> Çizge kuramını merak ediyorsanız, proje konusu arıyorsanız ya da lisansüstü çalışmayı düşünüyorsanız <a href="#contact">bana yazabilirsiniz</a>.</span></p></div>
+</div></section>
+
+<style>
+.cv-header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px 28px;flex-wrap:wrap}
+.cv-name{font:400 clamp(24px,3vw,34px)/1.1 "Instrument Serif",Georgia,serif;margin:0 0 4px}
+.cv-affiliation{color:var(--soft);margin:0}
+.cv-download,.cv-profiles{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px}
+.cv-download a{display:inline-flex;align-items:center;min-height:44px;padding:7px 16px;border:1px solid var(--rule);border-radius:24px;color:var(--ink);font-weight:600;text-decoration:none}
+html[data-lang=en] .cv-download [hreflang=en],html[data-lang=tr] .cv-download [hreflang=tr]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.cv-profiles{list-style:none;margin:18px 0 0;padding:0;overflow-wrap:anywhere}
+.cv-basics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 46px}
+.cv-part{padding:0;margin-top:27px;scroll-margin-top:75px}
+.cv-part h3{margin:0 0 6px}
+.cv-part p{margin:5px 0 0}
+.cv-part .list .y{font-size:17px}
+.cv-projects li{grid-template-columns:6.4em minmax(0,1fr)}
+.cv-courses{margin:8px 0 0;padding-left:1.3em}
+.row{display:grid;grid-template-columns:6.4em minmax(0,1fr);gap:2px 16px;padding:13px 0;border-bottom:1px solid var(--rule)}
+.row time{color:var(--acc);font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:500}
+.row b{font-weight:600;display:block}
+.row div>span{display:block;color:var(--soft);font-size:15px}
+@media(max-width:820px){.cv-basics{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){
+  .cv-projects li,.row{grid-template-columns:minmax(0,1fr)}
+  .cv-part .list .v{overflow-wrap:anywhere}
+  .cv-part .list .tag{display:inline-block}
+}
+@media print{
+  @page{size:A4;margin:15mm 17mm 17mm}
+  body:has(#v-cv.on){color:#171717;background:#fff;font:10.5pt/1.38 Arial,sans-serif;overflow:visible}
+  body:has(#v-cv.on)>:is(nav,header,footer),main:has(#v-cv.on)>section:not(#v-cv),#v-cv .cv-download,#v-cv .cv-section-link{display:none!important}
+  #v-cv,#v-cv .wrap,#v-cv .cv-part{max-width:none;padding:0}
+  #v-cv .cv-header{display:block;border-bottom:1pt solid #b6a4ac;padding-bottom:8pt}
+  #v-cv .cv-header>div{display:flex;flex-direction:column}
+  #v-cv .cv-name{order:-1;font:400 27pt/1.08 Georgia,serif;margin:0 0 4pt}
+  #v-cv h2{font:600 13pt/1.2 Arial,sans-serif;margin:0 0 3pt}
+  #v-cv h3{font:600 13pt/1.2 Arial,sans-serif;break-after:avoid;margin:0 0 4pt}
+  #v-cv .cv-affiliation,#v-cv .cv-profiles,#v-cv .row :is(time,div>span),#v-cv .list :is(.y,b,.a,.v,.funding,.tag){font:inherit;color:inherit}
+  #v-cv .cv-profiles{margin:8pt 0 0;gap:3pt 10pt}
+  #v-cv .cv-basics{display:block}
+  #v-cv .cv-part{margin-top:10pt}
+  #v-cv .cv-part:is([aria-labelledby=cv-teaching-title],[aria-labelledby=cv-research-title]){break-inside:avoid}
+  #v-cv .row,#v-cv .list li{grid-template-columns:5.9em minmax(0,1fr);gap:0 9pt;border-color:#ddd;padding:2.5pt 0;break-inside:avoid}
+  #v-cv .list{border-color:#ddd}
+  #v-cv .list b{font-weight:600}
+  #v-cv .list .tag{background:none;border:1px solid #bbb;padding:1pt 4pt;font-size:9pt}
+  #v-cv a{color:#642e45;text-decoration:underline}
+}
+</style>
+<style>
+.post{border-top:1px solid var(--rule);padding:26px 0;max-width:820px}
+.post:last-of-type{border-bottom:1px solid var(--rule)}
+.pm{display:flex;align-items:center;gap:6px;font-size:14.5px;color:var(--acc);font-weight:500}
+.post h3{margin:8px 0 10px;font-size:clamp(26px,3vw,33px);line-height:1.12}
+.post h3 a{color:var(--ink);text-decoration:none}
+.post h3 a:hover{color:var(--acc)}
+.pl p{margin:0;font-size:18px}
+.pb p{margin:14px 0 0;color:var(--ink)}
+.post summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;min-height:44px;margin-top:8px;font-weight:600;font-size:15px;color:var(--acc)}
+.post summary::-webkit-details-marker{display:none}
+.post summary::after{content:"+";margin-left:8px;font-size:18px}
+.post details[open] summary::after{content:"–"}
+</style>
+<section class="view" id="v-blog"><div class="wrap">
+  <h2>Blog</h2>
+  <p class="sub"><span lang="en">Short research notes on current projects.</span><span lang="tr">Süren projeler üzerine kısa araştırma notları.</span></p>
+  <article class="post" id="post-partial-conflict-free-colouring">
+    <div class="pm"><time datetime="2026-12-08"><span lang="en">8 December 2026</span><span lang="tr">8 Aralık 2026</span></time><span class="tag"><span lang="en">Research</span><span lang="tr">Araştırma</span></span></div>
+    <h3><a href="#blog-partial-conflict-free-colouring"><span lang="en">Partial conflict-free open-neighbourhood colouring of convex bipartite graphs</span><span lang="tr">Konveks iki parçalı çizgelerde kısmi çatışmasız açık komşuluk renklendirmesi</span></a></h3>
+    <div class="pl"><p lang="en">The start date for my TÜBİTAK 1002 project (126F399) is 15 December 2026. Its subject is partial conflict-free open-neighbourhood colouring.</p><p lang="tr">TÜBİTAK 1002 projemin (126F399) başlangıç tarihi 15 Aralık 2026. Konusu kısmi çatışmasız açık komşuluk renklendirmesi.</p></div>
+    <div class="pb"><p lang="en">A conflict-free open-neighbourhood (CFON) colouring of a graph G is a colouring of V(G) in which every vertex v has a colour that appears exactly once in its open neighbourhood N(v); the least number of colours is the CFON chromatic number χ<sub>ON</sub>(G). In the partial variant (CFON*) only a subset of the vertices is coloured, and the corresponding parameter is χ*<sub>ON</sub>(G).</p><p lang="tr">Bir G çizgesinin çatışmasız açık komşuluk (CFON) renklendirmesi, her v köşesinin açık komşuluğu N(v) içinde tam olarak bir kez görünen bir renk bulunacak biçimde V(G)'nin renklendirilmesidir; gereken en az renk sayısı CFON kromatik sayısı χ<sub>ON</sub>(G)'dir. Kısmi sürümde (CFON*) köşelerin yalnızca bir alt kümesi renklendirilir ve karşılık gelen parametre χ*<sub>ON</sub>(G)'dir.</p></div>
+  </article>
+  <article class="post" id="post-vertex-edge-domination-and-isolation">
+    <div class="pm"><time datetime="2026-08-15"><span lang="en">15 August 2026</span><span lang="tr">15 Ağustos 2026</span></time><span class="tag"><span lang="en">Research</span><span lang="tr">Araştırma</span></span></div>
+    <h3><a href="#blog-vertex-edge-domination-and-isolation"><span lang="en">Vertex–edge domination and isolation in graphs</span><span lang="tr">Çizgelerde köşe–kenar baskınlık ve yalıtım</span></a></h3>
+    <div class="pl"><p lang="en">My TÜBİTAK 3501 Career project (126F284, 2026–2029) is a structural and algorithmic study of vertex–edge domination and isolation in graphs.</p><p lang="tr">TÜBİTAK 3501 Kariyer projem (126F284, 2026–2029), çizgelerde köşe–kenar baskınlığın ve yalıtımın yapısal ve algoritmik incelemesidir.</p></div>
+    <div class="pb"><p lang="en">A set S ⊆ V(G) is a vertex–edge dominating set if every edge of G is incident to a vertex of N[S]; the minimum size of such a set is the ve-domination number γ<sub>ve</sub>(G). For a family F of graphs, S is F-isolating if G − N[S] contains no copy of a member of F, and ι(G, F) is the F-isolation number. A graph is well-ve-dominated if all of its minimal ve-dominating sets have the same cardinality, and well-ve-covered if this holds for the independent ones.</p><p lang="tr">G'nin her kenarı N[S] içindeki bir köşeye değiyorsa S ⊆ V(G) bir köşe–kenar baskın kümedir; böyle bir kümenin en küçük büyüklüğü ve-baskınlık sayısı γ<sub>ve</sub>(G)'dir. Bir F çizge ailesi için, G − N[S] içinde F'nin hiçbir elemanının kopyası yoksa S F-yalıtan kümedir ve ι(G, F) F-yalıtım sayısıdır. Bütün minimal ve-baskın kümeleri aynı kardinalitede olan çizgeye well-ve-dominated, bu koşul bağımsız olanlar için sağlanıyorsa well-ve-covered denir.</p><p lang="en"><strong>Results so far.</strong> <a href="https://arxiv.org/abs/2512.12231">Well-ve-dominated graphs</a>; <a href="https://arxiv.org/abs/2612.08962">Girth bounds for well-ve-covered graphs</a> (with K. Kuenzel); <a href="https://arxiv.org/abs/2611.39474">K<sub>1,2</sub>-isolation in triangle-free cubic graphs</a> (with F. Yetgin). If you work on domination or isolation, <a href="#contact">write to me</a>.</p><p lang="tr"><strong>Şimdiye kadarki sonuçlar.</strong> <a href="https://arxiv.org/abs/2512.12231">Well-ve-dominated graphs</a>; <a href="https://arxiv.org/abs/2612.08962">Girth bounds for well-ve-covered graphs</a> (K. Kuenzel ile); <a href="https://arxiv.org/abs/2611.39474">K<sub>1,2</sub>-isolation in triangle-free cubic graphs</a> (F. Yetgin ile). Baskınlık ya da yalıtım üzerine çalışıyorsanız <a href="#contact">bana yazın</a>.</p></div>
+  </article>
+</div></section>
+
+<section class="view" id="v-cv"><div class="wrap">
+  <div class="cv-header">
+    <div>
+      <h2><span lang="en">Curriculum vitae</span><span lang="tr">Özgeçmiş</span></h2>
+      <p class="cv-name">Dr. Yasemin Büyükçolak</p>
+      <p class="cv-affiliation"><span lang="en">Department of Mathematics, Gebze Technical University, Türkiye</span><span lang="tr">Matematik Bölümü, Gebze Teknik Üniversitesi</span></p>
+    </div>
+    <div class="cv-download">
+      <a href="assets/cv/yasemin-buyukcolak-cv-en.pdf" hreflang="en" download><span lang="en">Download English CV (PDF)</span><span lang="tr">İngilizce CV’yi indir (PDF)</span></a>
+      <a href="assets/cv/yasemin-buyukcolak-cv-tr.pdf" hreflang="tr" download><span lang="en">Download Turkish CV (PDF)</span><span lang="tr">Türkçe CV’yi indir (PDF)</span></a>
+    </div>
+  </div>
+  <ul class="cv-profiles">
+    <li><a href="mailto:y.buyukcolak@gtu.edu.tr">y.buyukcolak@gtu.edu.tr</a></li>
+    <li><a href="https://www.gtu.edu.tr/personel/573/14219019/display.aspx"><span lang="en">University profile</span><span lang="tr">Üniversite profili</span></a></li>
+    <li><a href="https://orcid.org/0000-0001-9591-8671">ORCID 0000-0001-9591-8671</a></li>
+    <li><a href="https://scholar.google.com/citations?user=jy2bDhIAAAAJ">Google Scholar</a></li>
+    <li><a href="https://www.researchgate.net/profile/Yasemin-Bueyuekcolak-2">ResearchGate</a></li>
+    <li><a href="https://arxiv.org/search/math?searchtype=author&amp;query=B%C3%BCy%C3%BCk%C3%A7olak%2C+Y">arXiv</a></li>
+  </ul>
+  <div class="cv-basics">
+    <section class="cv-part" aria-labelledby="cv-positions-title">
+      <h3 id="cv-positions-title"><span lang="en">Academic appointments</span><span lang="tr">Akademik görevler</span></h3>
+      <div class="row"><time><span lang="en">Current</span><span lang="tr">Güncel</span></time><div><b><span lang="en">Research assistant (Ph.D.)</span><span lang="tr">Araştırma görevlisi doktor</span></b><span><span lang="en">Department of Mathematics, Gebze Technical University. Postdoctoral research and undergraduate teaching since 2022.</span><span lang="tr">Matematik Bölümü, Gebze Teknik Üniversitesi. 2022’den beri doktora sonrası araştırma ve lisans dersleri.</span></span></div></div>
+      <div class="row"><time>2013-2022</time><div><b><span lang="en">Graduate research assistant</span><span lang="tr">Araştırma görevlisi</span></b><span><span lang="en">Department of Mathematics, Gebze Technical University</span><span lang="tr">Matematik Bölümü, Gebze Teknik Üniversitesi</span></span></div></div>
+      <div class="row"><time>2011-2013</time><div><b><span lang="en">Graduate research assistant</span><span lang="tr">Araştırma görevlisi</span></b><span><span lang="en">Department of Mathematics, Bilkent University</span><span lang="tr">Matematik Bölümü, Bilkent Üniversitesi</span></span></div></div>
+    </section>
+    <section class="cv-part" aria-labelledby="cv-education-title">
+      <h3 id="cv-education-title"><span lang="en">Education and theses</span><span lang="tr">Eğitim ve tezler</span></h3>
+      <div class="row"><time>2013-2022</time><div><b><span lang="en">Ph.D. in Mathematics</span><span lang="tr">Matematik doktorası</span></b><span><span lang="en">Gebze Technical University</span><span lang="tr">Gebze Teknik Üniversitesi</span></span><span><a href="https://hdl.handle.net/20.500.14854/1774"><em>On Equimatchable Graphs and Well-Indumatched Graphs</em></a></span><span><span lang="en">Supervisor: Prof. Dr. Sibel Özkan. Co-supervisor: Prof. Dr. Didem Gözüpek.</span><span lang="tr">Danışman: Prof. Dr. Sibel Özkan. Eş danışman: Prof. Dr. Didem Gözüpek.</span></span></div></div>
+      <div class="row"><time>2011-2013</time><div><b><span lang="en">M.S. in Mathematics</span><span lang="tr">Matematik yüksek lisansı</span></b><span><span lang="en">Bilkent University</span><span lang="tr">Bilkent Üniversitesi</span></span><span><a href="https://hdl.handle.net/11693/15953"><em>Canonical Induction for Trivial Source Rings</em></a></span><span><span lang="en">Supervisor: Assoc. Prof. Dr. Laurence Barker.</span><span lang="tr">Danışman: Doç. Dr. Laurence Barker.</span></span></div></div>
+      <div class="row"><time>2006-2011</time><div><b><span lang="en">B.S. in Mathematics</span><span lang="tr">Matematik lisansı</span></b><span><span lang="en">Bilkent University, high honours</span><span lang="tr">Bilkent Üniversitesi, yüksek onur</span></span></div></div>
+    </section>
+  </div>
+  <div class="cv-basics">
+    <section class="cv-part" aria-labelledby="cv-honours-title">
+      <h3 id="cv-honours-title"><span lang="en">Honours and scholarships</span><span lang="tr">Başarılar ve burslar</span></h3>
+      <div class="row"><time>2011-2013</time><div><b><span lang="en">TÜBİTAK National Graduate Scholarship</span><span lang="tr">TÜBİTAK Yurt İçi Yüksek Lisans Bursu</span></b></div></div>
+      <div class="row"><time>2011</time><div><b><span lang="en">Graduated with high honours</span><span lang="tr">Yüksek onur derecesiyle mezuniyet</span></b><span><span lang="en">Bilkent University</span><span lang="tr">Bilkent Üniversitesi</span></span></div></div>
+      <div class="row"><time>2006-2011</time><div><b><span lang="en">Bilkent University Merit Scholarship</span><span lang="tr">Bilkent Üniversitesi Başarı Bursu</span></b><span><span lang="en">Full tuition and accommodation</span><span lang="tr">Tam öğrenim ve konaklama desteği</span></span></div></div>
+      <div class="row"><time>2006-2011</time><div><b><span lang="en">TÜBİTAK National Undergraduate Scholarship</span><span lang="tr">TÜBİTAK Yurt İçi Lisans Bursu</span></b></div></div>
+    </section>
+    <section class="cv-part" aria-labelledby="cv-teaching-title">
+      <h3 id="cv-teaching-title"><span lang="en">Teaching</span><span lang="tr">Verdiğim dersler</span></h3>
+      <p><span lang="en">Gebze Technical University, since spring 2022</span><span lang="tr">Gebze Teknik Üniversitesi, 2022 bahar döneminden beri</span></p>
+      <ul id="cv-courses" class="cv-courses"></ul>
+      <p class="cv-section-link"><a href="#teaching"><span lang="en">Course outlines</span><span lang="tr">Ders içerikleri</span></a></p>
+    </section>
+  </div>
+  <section class="cv-part" aria-labelledby="cv-research-title">
+    <h3 id="cv-research-title"><span lang="en">Research interests</span><span lang="tr">Araştırma alanları</span></h3>
+    <p><span lang="en">Graph theory, combinatorics, combinatorial and network optimisation, and computational complexity. My work includes structural and algorithmic questions on matchings, Hamiltonian paths, graph colouring, domination and isolation.</span><span lang="tr">Çizge kuramı, kombinatorik, kombinatoryal optimizasyon, ağ optimizasyonu ve hesaplama karmaşıklığı. Eşlemeler, Hamilton yolları, çizge renklendirmesi, baskınlık ve yalıtım üzerine yapısal ve algoritmik sorular çalışıyorum.</span></p>
+  </section>
+  <section class="cv-part" aria-labelledby="cv-projects-title">
+    <h3 id="cv-projects-title"><span lang="en">Funded research projects</span><span lang="tr">Destekli araştırma projeleri</span></h3>
+    <ol class="list cv-projects" id="cv-projects"></ol>
+    <p><span lang="en">Publications on reload costs and Hamiltonicity also acknowledge support from</span><span lang="tr">Yeniden yükleme maliyetleri ve Hamilton yolları üzerine yayınlarda belirtilen destek</span> TÜBİTAK–CNRS 114E731.</p>
+  </section>
+  <section class="cv-part" aria-labelledby="cv-publications-title">
+    <h3 id="cv-publications-title"><span lang="en">Articles and preprints</span><span lang="tr">Makaleler ve ön baskılar</span></h3>
+    <div id="cv-publications"></div>
+  </section>
+  <section class="cv-part" aria-labelledby="cv-talks-title">
+    <h3 id="cv-talks-title"><span lang="en">Conference and workshop presentations</span><span lang="tr">Konferans ve çalıştay sunumları</span></h3>
+    <div id="cv-talks"></div>
+  </section>
+</div></section>
+
+<style>
+.mail{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:26px 0}
+.mail .addr{font:400 clamp(24px,3.4vw,36px) "Instrument Serif",Georgia,serif;overflow-wrap:anywhere}
+.mail .b2{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:22px;font:600 15px Figtree,sans-serif;text-decoration:none;cursor:pointer;border:1px solid var(--ink);background:var(--ink);color:var(--bg)}
+.mail button.b2{background:transparent;color:var(--ink)}
+.cdl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 28px;margin:0;padding-top:20px;border-top:1px solid var(--rule)}
+.cdl dt{color:var(--soft)}.cdl dd{margin:0}
+footer{background:var(--plum);color:#b89aa8;font-size:14px;padding:22px 0;margin-top:24px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+</style>
+<section class="view" id="v-contact"><div class="wrap">
+  <h2><span lang="en">Let's talk</span><span lang="tr">Konuşalım</span></h2>
+  <p class="lead"><span lang="en">Want to talk about a paper, graduate research or a seminar? Drop me an email. “I have a graph question” is a perfectly good subject line.</span><span lang="tr">Bir makaleyi, lisansüstü bir çalışma fikrini ya da semineri konuşmak isterseniz bana yazın. “Çizgelerle ilgili bir sorum var” gayet iyi bir konu satırı.</span></p>
+  <div class="mail">
+    <span class="addr">y.buyukcolak@gtu.edu.tr</span>
+    <a class="b2" href="mailto:y.buyukcolak@gtu.edu.tr"><span lang="en">Send e-mail</span><span lang="tr">E-posta gönder</span></a>
+    <button type="button" class="b2" id="cp"><span lang="en">Copy address</span><span lang="tr">Adresi kopyala</span></button>
+  </div>
+  <dl class="cdl">
+    <dt><span lang="en">Currently at</span><span lang="tr">Şu anki kurum</span></dt>
+    <dd><span lang="en">Department of Mathematics, Gebze Technical University, Kocaeli, Türkiye</span><span lang="tr">Matematik Bölümü, Gebze Teknik Üniversitesi, Kocaeli</span></dd>
+    <dt>ORCID</dt><dd><a href="https://orcid.org/0000-0001-9591-8671" rel="me">0000-0001-9591-8671</a></dd>
+    <dt>Google Scholar</dt><dd><a href="https://scholar.google.com/citations?user=jy2bDhIAAAAJ" rel="me"><span lang="en">Scholar profile</span><span lang="tr">Scholar profili</span></a></dd>
+    <dt>ResearchGate</dt><dd><a href="https://www.researchgate.net/profile/Yasemin-Bueyuekcolak-2" rel="me"><span lang="en">ResearchGate profile</span><span lang="tr">ResearchGate profili</span></a></dd>
+    <dt>arXiv</dt><dd><a href="https://arxiv.org/search/math?searchtype=author&amp;query=B%C3%BCy%C3%BCk%C3%A7olak%2C+Y" rel="me"><span lang="en">Papers on arXiv</span><span lang="tr">arXiv'deki makaleler</span></a></dd>
+  </dl>
+</div></section>
+</main>
+<footer><div class="wrap"><span>© <span id="yr">2026</span> Yasemin Büyükçolak</span><span><span lang="en">Graph theory and combinatorics</span><span lang="tr">Çizge kuramı ve kombinatorik</span></span></div></footer>
+
+<script>
+{
+/* Move the scheduled project at midnight in Türkiye. */
+const scheduledProject=$('project-126F399');
+const startsAt=Date.parse(`${scheduledProject.querySelector('time').dateTime}T00:00:00+03:00`);
+const updateProjectStatus=()=>{
+  const remaining=startsAt-Date.now();
+  if(remaining>0){
+    setTimeout(updateProjectStatus,Math.min(remaining,86_400_000));
+    return;
+  }
+  $('ongoing-projects').append(scheduledProject);
+  $('upcoming-projects').hidden=true;
+};
+updateProjectStatus();
+
+/* copy e-mail */
+const cp=$('cp'),cpHTML=cp.innerHTML;
+cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('y.buyukcolak@gtu.edu.tr');cp.innerHTML='<span lang="en">Copied</span><span lang="tr">Kopyalandı</span>';}catch(e){cp.innerHTML='<span lang="en">Select the address to copy</span><span lang="tr">Kopyalamak için adresi seçin</span>';}setTimeout(()=>{cp.innerHTML=cpHTML},2000);});
+
+/* living graph */
+const cv=$('g'),cx=cv.getContext('2d'),heroText=hero.querySelector('.txt');
+const INK=['#ff7a59','#ffc145','#ff5d8f'],CREAM='#fff1e4',PLUM='#2a1228';
+const COLS=6,ROWS=3,N=COLS*ROWS;
+let seed=29;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const nodes=[];
+for(let c=0;c<COLS;c++)for(let k=0;k<ROWS;k++){const r=c%2?ROWS-1-k:k;
+  nodes.push({u:(c+.5+(rnd()-.5)*.5)/COLS,v:(r+.5+(rnd()-.5)*.45)/ROWS,p1:rnd()*6.28,p2:rnd()*6.28,w1:.25+rnd()*.3,w2:.2+rnd()*.3,ox:0,oy:0,x:0,y:0});}
+let W=0,H=0,graphSpace=0,mouse=null;
+const stackedGraph=matchMedia('(max-width:900px)');
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const size=()=>{
+  const d=Math.min(2,devicePixelRatio||1);
+  W=cv.clientWidth;H=cv.clientHeight;
+  graphSpace=stackedGraph.matches?parseFloat(getComputedStyle(heroText).paddingBottom):0;
+  cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
+  if(still)frame(1e3);
+};
+const frame=t=>{
+  if(!W||!H)return;
+  const small=hero.classList.contains('small'),narrow=graphSpace>0;
+  const inset=Math.max(16,W*.05);
+  const R=narrow?{x0:inset,x1:W-inset,y0:H-graphSpace+10,y1:H-14}:{x0:W*(small?.5:.57),x1:W-Math.max(28,W*.04),y0:H*.14,y1:H*.86};
+  const rw=R.x1-R.x0,rh=R.y1-R.y0,amp=narrow?.5:1;
+  for(const n of nodes){
+    let x=R.x0+(n.u+.03*amp*Math.sin(t*n.w1+n.p1))*rw,y=R.y0+(n.v+.07*amp*Math.sin(t*n.w2+n.p2))*rh,tx=0,ty=0;
+    if(mouse){const dx=x-mouse.x,dy=y-mouse.y,d=Math.hypot(dx,dy)||1;if(d<140){const f=(140-d)*.4;tx=dx/d*f;ty=dy/d*f;}}
+    n.ox+=(tx-n.ox)*.08;n.oy+=(ty-n.oy)*.08;n.x=x+n.ox;n.y=y+n.oy;
+  }
+  cx.clearRect(0,0,W,H);cx.lineCap='round';
+  const thr=Math.max(110,rw*.3);
+  cx.lineWidth=1.1;
+  for(let i=0;i<N;i++)for(let j=i+2;j<N;j++){const a=nodes[i],b=nodes[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<thr){cx.globalAlpha=(1-d/thr)*.42;cx.strokeStyle=INK[(i*2+j)%3];cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke();}}
+  cx.globalAlpha=1;cx.lineWidth=narrow?2.4:3.4;
+  const prog=Math.max(0,Math.min(1,(t-.3)/3.2))*(N-1);
+  for(let k=0;k<N-1&&k<prog;k++){const a=nodes[k],b=nodes[k+1],f=Math.min(1,prog-k);cx.strokeStyle=INK[k%3];cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(a.x+(b.x-a.x)*f,a.y+(b.y-a.y)*f);cx.stroke();}
+  const r=narrow?4:5.5;
+  nodes.forEach((n,i)=>{cx.beginPath();cx.arc(n.x,n.y,r,0,6.2832);cx.fillStyle=i%2?PLUM:CREAM;cx.fill();cx.lineWidth=2;cx.strokeStyle=CREAM;cx.stroke();});
+  if(!still&&t>3.6){const s=((t-3.6)*.8)%(N-1),k=Math.floor(s),f=s-k,a=nodes[k],b=nodes[k+1];
+    cx.save();cx.shadowColor='#fff';cx.shadowBlur=16;cx.fillStyle='#fff';cx.beginPath();cx.arc(a.x+(b.x-a.x)*f,a.y+(b.y-a.y)*f,narrow?3.2:4.2,0,6.2832);cx.fill();cx.restore();}
+};
+const ro=new ResizeObserver(size);ro.observe(cv);
+hero.addEventListener('pointermove',e=>{const b=cv.getBoundingClientRect();mouse={x:e.clientX-b.left,y:e.clientY-b.top};});
+hero.addEventListener('pointerleave',()=>{mouse=null});
+const t0=performance.now();
+const loop=now=>{if(!document.hidden&&hero.getBoundingClientRect().bottom>0)frame((now-t0)/1000);requestAnimationFrame(loop);};
+show();size();
+if(!still)requestAnimationFrame(loop);
+window.addEventListener('hashchange',()=>{if(still)requestAnimationFrame(()=>{size();});});
+}
+</script>
+</body>
+</html>

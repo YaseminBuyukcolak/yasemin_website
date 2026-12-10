@@ -1,15 +1,19 @@
-"""Publish static views of the research and publication sections in index.html."""
+"""Build the English and Turkish site from the shared HTML source."""
 
-from html import escape
+from html import escape, unescape
 from html.parser import HTMLParser
 from pathlib import Path
 import re
+import sys
+from urllib.parse import urlsplit
 
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://yaseminbuyukcolak.com/"
 NAME = "Dr. Yasemin Büyükçolak"
 VOID = frozenset("area base br col embed hr img input link meta param source track wbr".split())
+URL_ATTRIBUTE = re.compile(r'''(?<![\w:-])(href|src)=(['"])(.*?)\2''')
+TURKISH_LINK = re.compile(r'''\s+data-tr-href=(['"])(.*?)\1''')
 
 PAGES = {
     "research": {
@@ -36,6 +40,46 @@ PAGES = {
             "Dr. Yasemin Büyükçolak’ın çizge kuramı ve kombinatorik alanındaki makaleleri, ön baskıları ve bildirileri.",
         ),
     },
+    "projects": {
+        "en": (
+            "projects/",
+            "Research Projects",
+            "Current and past research projects by Dr. Yasemin Büyükçolak, including TÜBİTAK-funded work in structural and algorithmic graph theory.",
+        ),
+        "tr": (
+            "tr/projeler/",
+            "Araştırma Projeleri",
+            "Dr. Yasemin Büyükçolak’ın çizge kuramı alanındaki TÜBİTAK destekli güncel ve tamamlanan araştırma projeleri.",
+        ),
+    },
+    "blog": {
+        "en": (
+            "blog/",
+            "Blog",
+            "Research notes by Dr. Yasemin Büyükçolak on graph theory, vertex–edge domination, isolation and conflict-free colouring.",
+        ),
+        "tr": (
+            "tr/blog/",
+            "Blog",
+            "Dr. Yasemin Büyükçolak’ın çizge kuramı, köşe–kenar baskınlığı, yalıtım ve çatışmasız renklendirme üzerine araştırma notları.",
+        ),
+    },
+    "cv": {
+        "en": (
+            "cv/",
+            "Curriculum Vitae",
+            "Curriculum vitae of Dr. Yasemin Büyükçolak, mathematician at Gebze Technical University, with publications, projects and downloadable PDFs in English and Turkish.",
+        ),
+        "tr": (
+            "tr/ozgecmis/",
+            "Özgeçmiş",
+            "Gebze Teknik Üniversitesi Matematik Bölümünden Dr. Yasemin Büyükçolak’ın özgeçmişi, yayınları, projeleri ve indirilebilir Türkçe ve İngilizce CV dosyaları.",
+        ),
+    },
+}
+PATHS = {
+    "home": {"en": "", "tr": "tr/"},
+    **{name: {language: page[0] for language, page in pages.items()} for name, pages in PAGES.items()},
 }
 
 NAV_ITEMS = (
@@ -53,9 +97,10 @@ PAGE_CSS = """
 .section-heading{background:radial-gradient(120% 130% at 90% 100%,#7a2440 0%,#4a1a3a 40%,var(--plum) 78%);color:var(--cream);padding:clamp(32px,7vw,76px) 0}
 .section-heading h1{font-size:clamp(41px,7vw,84px);line-height:1}
 .section-entry{padding-block:clamp(27px,4vw,52px)}
-.section-entry h2{font-size:clamp(26px,3vw,34px);margin:28px 0 10px}
-.section-entry h2:first-child{margin-top:0}
+.section-entry :where(h2){font-size:clamp(26px,3vw,34px);margin:28px 0 10px}
+.section-entry :where(h2:first-child){margin-top:0}
 .section-entry a{overflow-wrap:anywhere}
+.post[id]{scroll-margin-top:70px}
 .lead{font-size:clamp(19px,2vw,22px);line-height:1.5;max-width:60ch;margin:0 0 8px}
 .sub{color:var(--soft);max-width:62ch;margin:0 0 28px}
 .filters{display:none}
@@ -72,6 +117,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
   .section-language a{min-width:44px;min-height:44px}
 }
 @media(max-width:520px){.list .tag{display:inline-block;white-space:normal}}
+@media print{main:has(#v-cv.on)>.section-heading{display:none}}
 """
 
 PAGE_JS = """
@@ -98,12 +144,9 @@ links.addEventListener('click', event => {
     toggleMenu(false);
   }
 });
-function rememberLanguage() {
-  try { localStorage.setItem('lang', document.documentElement.lang); } catch {}
-}
-rememberLanguage();
-window.addEventListener('pageshow', rememberLanguage);
+"""
 
+PUBLICATIONS_JS = """
 const filter = document.getElementById('pf');
 if (filter) {
   filter.addEventListener('click', event => {
@@ -118,14 +161,64 @@ if (filter) {
 """
 
 
+def root_prefix(page, language):
+    return "../" * PATHS[page][language].count("/")
+
+
+def page_href(target, language, prefix, fragment=""):
+    return (prefix + PATHS[target][language] or "./") + fragment
+
+
+def local_url(value, page, language):
+    prefix = root_prefix(page, language)
+    url = urlsplit(value)
+    if url.scheme or url.netloc:
+        return value
+
+    if value.startswith("#"):
+        fragment = url.fragment
+        if fragment in PATHS:
+            return page_href(fragment, language, prefix)
+        if fragment in {"teaching", "contact"}:
+            return value if page == "home" else page_href("home", language, prefix, value)
+        if fragment.startswith("project-"):
+            return value if page == "projects" else page_href("projects", language, prefix, value)
+        if fragment.startswith(("blog-", "post-")):
+            post = "#post-" + fragment.split("-", 1)[1]
+            return post if page == "blog" else page_href("blog", language, prefix, post)
+        return value
+
+    for name, paths in PATHS.items():
+        if url.path in paths.values():
+            suffix = ("?" + url.query if url.query else "") + ("#" + url.fragment if url.fragment else "")
+            return page_href(name, language, prefix, suffix)
+    return prefix + value
+
+
 class LocalizedContent(HTMLParser):
     """Remove other-language elements while retaining original HTML and SVG."""
 
-    def __init__(self, language):
+    def __init__(self, language, page):
         super().__init__(convert_charrefs=False)
         self.language = language
+        self.page = page
         self.parts = []
         self.depth = 0
+
+    def tag_html(self, attrs):
+        turkish_url = dict(attrs).get("data-tr-href") if self.language == "tr" else None
+
+        def rewrite(match):
+            attribute, quote, original = match.groups()
+            link = unescape(original)
+            if attribute == "href" and turkish_url is not None:
+                link = turkish_url
+            localized = local_url(link, self.page, self.language)
+            if localized == unescape(original):
+                return match[0]
+            return f"{attribute}={quote}{escape(localized, quote=True)}{quote}"
+
+        return URL_ATTRIBUTE.sub(rewrite, TURKISH_LINK.sub("", self.get_starttag_text()))
 
     def handle_starttag(self, tag, attrs):
         lang = dict(attrs).get("lang")
@@ -133,11 +226,11 @@ class LocalizedContent(HTMLParser):
             if tag not in VOID:
                 self.depth += 1
             return
-        self.parts.append(self.get_starttag_text())
+        self.parts.append(self.tag_html(attrs))
 
     def handle_startendtag(self, tag, attrs):
         if not self.depth and dict(attrs).get("lang") not in {"en", "tr"} - {self.language}:
-            self.parts.append(self.get_starttag_text())
+            self.parts.append(self.tag_html(attrs))
 
     def handle_endtag(self, tag):
         if self.depth:
@@ -155,43 +248,57 @@ class LocalizedContent(HTMLParser):
     def handle_charref(self, name):
         self.handle_data(f"&#{name};")
 
+    def handle_comment(self, data):
+        self.handle_data(f"<!--{data}-->")
 
-def section_html(source, name, language, prefix):
+
+def localize(markup, language, page):
+    localized = LocalizedContent(language, page)
+    localized.feed(markup)
+    localized.close()
+    if localized.depth:
+        raise ValueError(f"Unclosed localised element in {page}")
+    lines = "".join(localized.parts).strip().splitlines()
+    return "\n".join(line.rstrip() for line in lines)
+
+
+def section_html(source, name, language):
     marker = re.search(r'<section\b[^>]*\bid="v-' + name + r'"[^>]*><div class="wrap">', source)
     if marker is None:
         raise ValueError(f"Missing source section: {name}")
-    section = source[marker.end():source.index("</div></section>", marker.end())]
+    section = source[marker.end():source.index("\n</div></section>", marker.end())]
+    if name == "cv":
+        from cv_content import populate_cv
+
+        section = populate_cv(source, section)
     section, heading_count = re.subn(r"<h2>.*?</h2>", "", section, count=1, flags=re.S)
     if heading_count != 1:
         raise ValueError(f"Missing heading in source section: {name}")
-    section = re.sub(r'\bhref="#', f'href="{prefix}#', section)
     section = re.sub(r"<(/?)h([34])\b", lambda match: f"<{match[1]}h{int(match[2]) - 1}", section)
-    localized = LocalizedContent(language)
-    localized.feed(section)
-    localized.close()
-    if localized.depth:
-        raise ValueError(f"Unclosed localised element in {name}")
-    lines = "".join(localized.parts).strip().splitlines()
-    return "\n".join(line.rstrip() for line in lines)
+    return localize(section, language, name)
 
 
 def navigation(name, language, prefix):
     menu_links = []
     for key, english, turkish in NAV_ITEMS:
         label = english if language == "en" else turkish
-        path = PAGES[key][language][0] if key in PAGES else f"#{key}"
+        if key in PATHS:
+            href = page_href(key, language, prefix)
+        else:
+            href = local_url(f"#{key}", name, language)
         active = ' aria-current="page"' if key == name else ""
-        menu_links.append(f'    <a href="{prefix}{path}"{active}>{label}</a>')
+        menu_links.append(f'    <a href="{href}" data-tab="{key}"{active}>{label}</a>')
 
     language_links = []
-    for code, label in (("en", "English"), ("tr", "Türkçe")):
-        path = PAGES[name][code][0]
+    names = ("English", "Turkish") if language == "en" else ("İngilizce", "Türkçe")
+    for code, label in zip(("en", "tr"), names):
+        href = page_href(name, code, prefix)
         active = ' aria-current="page"' if code == language else ""
-        language_links.append(f'    <a href="{prefix}{path}" hreflang="{code}"{active} aria-label="{label}">{code.upper()}</a>')
+        language_links.append(f'    <a href="{href}" hreflang="{code}"{active} aria-label="{label}">{code.upper()}</a>')
 
     nav_label, switch_label, menu_label = ("Main", "Language", "Menu") if language == "en" else ("Ana menü", "Dil seçimi", "Menü")
     return f"""<nav class="nav" aria-label="{nav_label}"><div class="wrap in">
-  <a class="me" href="{prefix}#home">Dr. Yasemin Büyükçolak</a>
+  <a class="me" href="{page_href('home', language, prefix)}">Dr. Yasemin Büyükçolak</a>
   <div class="links" id="links">
 {chr(10).join(menu_links)}
   </div>
@@ -202,9 +309,23 @@ def navigation(name, language, prefix):
 </div></nav>"""
 
 
+def page_script(name, source):
+    scripts = [PAGE_JS.strip()]
+    if name == "publications":
+        scripts.append(PUBLICATIONS_JS.strip())
+    if name == "projects":
+        countdown = source.split("/* Move the scheduled project at midnight in Türkiye. */", 1)[1].split("/* copy e-mail */", 1)[0].strip()
+        countdown = countdown.replace(
+            "$('upcoming-projects').hidden=true;",
+            "$('upcoming-projects').hidden=true;\n  if(location.hash==='#'+scheduledProject.id)scheduledProject.scrollIntoView();",
+        )
+        scripts.append("const $ = id => document.getElementById(id);\n" + countdown)
+    return "\n\n".join(scripts)
+
+
 def render(source, name, language, styles):
     path, heading, description = PAGES[name][language]
-    prefix = "../" * path.count("/")
+    prefix = root_prefix(name, language)
     canonical = SITE + path
     title = escape(f"{heading} | {NAME}", quote=True)
     description = escape(description, quote=True)
@@ -215,8 +336,8 @@ def render(source, name, language, styles):
     subject = "Graph theory and combinatorics" if language == "en" else "Çizge kuramı ve kombinatorik"
 
     return f"""<!DOCTYPE html>
-<!-- Generated by scripts/generate-section-pages.py from index.html. -->
-<html lang="{language}">
+<!-- Generated by scripts/generate-section-pages.py from scripts/site-template.html.in. -->
+<html lang="{language}" data-lang="{language}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -246,32 +367,51 @@ def render(source, name, language, styles):
 {navigation(name, language, prefix)}
 <main>
 <header class="section-heading"><div class="wrap"><h1>{heading}</h1></div></header>
-<div class="wrap section-entry">
-{section_html(source, name, language, prefix)}
-</div>
+<section class="section-entry on" id="v-{name}"><div class="wrap">
+{section_html(source, name, language)}
+</div></section>
 </main>
 <footer><div class="wrap"><span>© Yasemin Büyükçolak</span><span>{subject}</span></div></footer>
 <script>
-{PAGE_JS.strip()}
+{page_script(name, source)}
 </script>
 </body>
 </html>
 """
 
 
-def main():
-    source = (ROOT / "index.html").read_text(encoding="utf-8")
+def write_page(path, content):
+    target = ROOT / path / "index.html"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(content, encoding="utf-8")
+
+
+def build_sections(source):
     styles = re.findall(r"<style>(.*?)</style>", source, flags=re.S)
-    common = [next(style for style in styles if token in style).strip() for token in (":root{color-scheme", ".nav{--nav-height")]
+    find_style = lambda token: next(style for style in styles if token in style).strip()
+    common = [find_style(token) for token in (":root{color-scheme", ".nav{--nav-height")]
+    publication_css = find_style(".filters{display:flex")
+    sections = {
+        "research": [find_style(".chips{").replace(".theme h4", ".theme h3")],
+        "publications": [publication_css],
+        "projects": [find_style(".pj{display:grid").replace(" h4", " h3")],
+        "blog": [publication_css, find_style(".post{border-top").replace(".post h3", ".post h2")],
+        "cv": [publication_css, find_style(".cv-header{display:flex").replace("#v-cv h3", "#v-cv h2").replace(".cv-part h3", ".cv-part h2")],
+    }
     for name, languages in PAGES.items():
-        token = ".chips{" if name == "research" else ".filters{display:flex"
-        section_style = next(style for style in styles if token in style).strip()
-        section_style = section_style.replace(".theme h4", ".theme h3")
-        stylesheet = "\n".join([*common, section_style])
+        stylesheet = "\n".join([*common, *sections[name]])
         for language, (path, _, _) in languages.items():
-            target = ROOT / path / "index.html"
-            target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_text(render(source, name, language, stylesheet), encoding="utf-8")
+            write_page(path, render(source, name, language, stylesheet))
+
+
+def main():
+    sys.dont_write_bytecode = True
+    from home_page import render_home
+
+    source = (ROOT / "scripts" / "site-template.html.in").read_text(encoding="utf-8")
+    build_sections(source)
+    for language, path in PATHS["home"].items():
+        write_page(path, render_home(source, language, paths=PATHS, localize=localize, navigation=navigation, page_js=PAGE_JS))
 
 
 if __name__ == "__main__":
