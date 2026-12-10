@@ -12,7 +12,6 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="sitemap" type="application/xml" href="sitemap.xml">
 <meta name="theme-color" content="#2a1228">
-<link rel="alternate" hreflang="en" href="https://yaseminbuyukcolak.com/">
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="Yasemin Büyükçolak">
 <meta property="og:title" content="Dr. Yasemin Büyükçolak · Mathematician, Graph Theory">
@@ -96,8 +95,8 @@ html[data-lang=en] [lang=tr],html[data-lang=tr] [lang=en]{display:none!important
   <a class="me" href="#home">Yasemin Büyükçolak</a>
   <div class="links" id="links">
     <a href="#home"><span lang="en">Home</span><span lang="tr">Ana sayfa</span></a>
-    <a href="#research"><span lang="en">Research</span><span lang="tr">Araştırma</span></a>
-    <a href="#publications"><span lang="en">Publications</span><span lang="tr">Yayınlar</span></a>
+    <a href="research/" data-tab="research" data-tr-href="tr/arastirma/"><span lang="en">Research</span><span lang="tr">Araştırma</span></a>
+    <a href="publications/" data-tab="publications" data-tr-href="tr/yayinlar/"><span lang="en">Publications</span><span lang="tr">Yayınlar</span></a>
     <a href="#projects"><span lang="en">Projects</span><span lang="tr">Projeler</span></a>
     <a href="#teaching"><span lang="en">Teaching</span><span lang="tr">Dersler</span></a>
     <a href="#blog">Blog</a>
@@ -152,7 +151,7 @@ html[data-lang=en] [lang=tr],html[data-lang=tr] [lang=en]{display:none!important
     <h1><span>Dr. Yasemin </span><span>Büyükçolak</span></h1>
     <p class="role"><span lang="en">Mathematician <i>·</i> Graph theorist <i>·</i> Combinatorialist</span><span lang="tr">Matematikçi <i>·</i> Çizge kuramcısı <i>·</i> Kombinatorikçi</span></p>
     <div class="cta">
-      <a class="btn main" href="#research"><span lang="en">Research</span><span lang="tr">Araştırma</span></a>
+      <a class="btn main" href="research/" data-tr-href="tr/arastirma/"><span lang="en">Research</span><span lang="tr">Araştırma</span></a>
       <a class="btn" href="#contact"><span lang="en">Get in touch</span><span lang="tr">İletişime geçin</span></a>
     </div>
   </div>
@@ -204,8 +203,8 @@ h3{font-size:27px;margin:36px 0 10px}
     </div>
   </div>
   <div class="doors">
-    <a class="door" href="#research"><b><span lang="en">Research</span><span lang="tr">Araştırma</span></b><span><span lang="en">The questions I work on, with examples.</span><span lang="tr">Üzerinde çalıştığım sorular ve birkaç örnek.</span></span></a>
-    <a class="door" href="#publications"><b><span lang="en">Publications</span><span lang="tr">Yayınlar</span></b><span><span lang="en">Articles and conference talks.</span><span lang="tr">Makaleler ve konferans bildirileri.</span></span></a>
+    <a class="door" href="research/" data-tr-href="tr/arastirma/"><b><span lang="en">Research</span><span lang="tr">Araştırma</span></b><span><span lang="en">The questions I work on, with examples.</span><span lang="tr">Üzerinde çalıştığım sorular ve birkaç örnek.</span></span></a>
+    <a class="door" href="publications/" data-tr-href="tr/yayinlar/"><b><span lang="en">Publications</span><span lang="tr">Yayınlar</span></b><span><span lang="en">Articles and conference talks.</span><span lang="tr">Makaleler ve konferans bildirileri.</span></span></a>
     <a class="door" href="#teaching"><b><span lang="en">Teaching</span><span lang="tr">Dersler</span></b><span><span lang="en">Courses I teach and notes for students.</span><span lang="tr">Verdiğim dersler ve öğrenciler için notlar.</span></span></a>
     <a class="door" href="#blog"><b>Blog</b><span><span lang="en">Notes on new papers and projects.</span><span lang="tr">Yeni makaleler ve projeler üzerine notlar.</span></span></a>
     <a class="door" href="#contact"><b><span lang="en">Collaborate</span><span lang="tr">İş birliği</span></b><span><span lang="en">Have a problem in mind? Write to me.</span><span lang="tr">Aklınızda bir problem mi var? Bana yazın.</span></span></a>
@@ -839,7 +838,7 @@ const show=()=>{
   if(h.startsWith('project-')){target=$(h);h='projects';}
   if(!views.some(v=>v.id==='v-'+h))h='home';
   views.forEach(v=>v.classList.toggle('on',v.id==='v-'+h));
-  links.querySelectorAll('a').forEach(a=>a.getAttribute('href')==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  links.querySelectorAll('a').forEach(a=>(a.dataset.tab||a.hash.slice(1))===h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   hero.classList.toggle('small',h!=='home');
   closeMenu();
   window.scrollTo(0,0);
@@ -852,7 +851,7 @@ mb.addEventListener('click',e=>{
   if(open&&e.detail===0)links.querySelector('a').focus();
 });
 links.addEventListener('click',e=>{
-  if(e.target.closest('a')?.hash===location.hash)closeMenu();
+  if(e.target.closest('a'))closeMenu();
 });
 nav.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&links.classList.contains('is-open')){closeMenu();mb.focus();}
@@ -861,6 +860,7 @@ nav.addEventListener('keydown',e=>{
 /* language */
 const be=$('l-en'),bt=$('l-tr');
 const languageGroup=be.closest('.lang');
+const localizedLinks=[...document.querySelectorAll('[data-tr-href]')].map(link=>[link,link.getAttribute('href')]);
 const setLang=l=>{
   const turkish=l==='tr';
   document.documentElement.dataset.lang=l;
@@ -872,11 +872,16 @@ const setLang=l=>{
   bt.setAttribute('aria-label',turkish?'Türkçe':'Turkish');
   be.setAttribute('aria-pressed',!turkish);
   bt.setAttribute('aria-pressed',turkish);
+  for(const [link,englishHref] of localizedLinks) link.setAttribute('href',turkish?link.dataset.trHref:englishHref);
   try{localStorage.setItem('lang',l)}catch(e){}
 };
 be.addEventListener('click',()=>setLang('en'));bt.addEventListener('click',()=>setLang('tr'));
-let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
-setLang(saved==='tr'?'tr':'en');
+const restoreLanguage=()=>{
+  let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+  setLang(saved==='tr'?'tr':'en');
+};
+restoreLanguage();
+window.addEventListener('pageshow',e=>{if(e.persisted)restoreLanguage();});
 $('yr').textContent=new Date().getFullYear();
 
 /* publication filter */
