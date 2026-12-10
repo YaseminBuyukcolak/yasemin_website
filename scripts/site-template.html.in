@@ -14,13 +14,13 @@
 <meta name="theme-color" content="#2a1228">
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="Yasemin Büyükçolak">
-<meta property="og:title" content="Dr. Yasemin Büyükçolak · Mathematician, Graph Theory">
+<meta property="og:title" content="Dr. Yasemin Büyükçolak · Researcher (PhD), Graph Theory">
 <meta property="og:description" content="Research, publications, talks, projects and teaching of Dr. Yasemin Büyükçolak, mathematician in graph theory and combinatorics.">
 <meta property="og:url" content="https://yaseminbuyukcolak.com/">
 <meta property="profile:first_name" content="Yasemin">
 <meta property="profile:last_name" content="Büyükçolak">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","name":"Yasemin Büyükçolak","alternateName":["Yasemin Buyukcolak","Dr. Yasemin Büyükçolak","Y. Büyükçolak"],"givenName":"Yasemin","familyName":"Büyükçolak","honorificPrefix":"Dr.","jobTitle":"Mathematician","description":"Mathematician working in graph theory and combinatorics.","email":"mailto:y.buyukcolak@gtu.edu.tr","url":"https://yaseminbuyukcolak.com/","alumniOf":[{"@type":"CollegeOrUniversity","name":"Gebze Technical University"},{"@type":"CollegeOrUniversity","name":"Bilkent University"}],"knowsAbout":["Graph theory","Combinatorics","Structural graph theory","Algorithmic graph theory","Combinatorial optimization","Network optimization"],"identifier":"https://orcid.org/0000-0001-9591-8671","sameAs":["https://orcid.org/0000-0001-9591-8671","https://scholar.google.com/citations?user=jy2bDhIAAAAJ","https://www.researchgate.net/profile/Yasemin-Bueyuekcolak-2","https://www.linkedin.com/in/yasemin-b%C3%BCy%C3%BCk%C3%A7olak-64220815/","https://arxiv.org/search/math?searchtype=author&query=B%C3%BCy%C3%BCk%C3%A7olak%2C+Y"]}}
+{"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","name":"Yasemin Büyükçolak","alternateName":["Yasemin Buyukcolak","Dr. Yasemin Büyükçolak","Y. Büyükçolak"],"givenName":"Yasemin","familyName":"Büyükçolak","honorificPrefix":"Dr.","jobTitle":"Researcher (PhD)","description":"Mathematician working in graph theory and combinatorics.","email":"mailto:y.buyukcolak@gtu.edu.tr","url":"https://yaseminbuyukcolak.com/","alumniOf":[{"@type":"CollegeOrUniversity","name":"Gebze Technical University"},{"@type":"CollegeOrUniversity","name":"Bilkent University"}],"knowsAbout":["Graph theory","Combinatorics","Structural graph theory","Algorithmic graph theory","Combinatorial optimization","Network optimization"],"identifier":"https://orcid.org/0000-0001-9591-8671","sameAs":["https://orcid.org/0000-0001-9591-8671","https://scholar.google.com/citations?user=jy2bDhIAAAAJ","https://www.researchgate.net/profile/Yasemin-Bueyuekcolak-2","https://www.linkedin.com/in/yasemin-b%C3%BCy%C3%BCk%C3%A7olak-64220815/","https://arxiv.org/search/math?searchtype=author&query=B%C3%BCy%C3%BCk%C3%A7olak%2C+Y"]}}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -127,7 +127,7 @@ html[data-lang=en] [lang=tr],html[data-lang=tr] [lang=en]{display:none!important
   <canvas id="g" aria-hidden="true"></canvas>
   <div class="wrap txt">
     <h1><span>Dr. Yasemin </span><span>Büyükçolak</span></h1>
-    <p class="role"><span lang="en">Mathematician <i>·</i> Graph theorist <i>·</i> Combinatorialist</span><span lang="tr">Matematikçi <i>·</i> Çizge kuramcısı <i>·</i> Kombinatorikçi</span></p>
+    <p class="role"><span lang="en">Researcher (PhD) <i>·</i> Graph theorist <i>·</i> Combinatorialist</span><span lang="tr">Araştırmacı <i>·</i> Çizge kuramcısı <i>·</i> Kombinatorikçi</span></p>
     <div class="cta">
       <a class="btn main" href="research/" data-tr-href="tr/arastirma/"><span lang="en">Research</span><span lang="tr">Araştırma</span></a>
       <a class="btn" href="#contact"><span lang="en">Get in touch</span><span lang="tr">İletişime geçin</span></a>
@@ -741,7 +741,7 @@ html[data-lang=en] .cv-download [hreflang=en],html[data-lang=tr] .cv-download [h
   <div class="cv-basics">
     <section class="cv-part" aria-labelledby="cv-positions-title">
       <h3 id="cv-positions-title"><span lang="en">Academic appointments</span><span lang="tr">Akademik görevler</span></h3>
-      <div class="row"><time><span lang="en">Current</span><span lang="tr">Güncel</span></time><div><b><span lang="en">Research assistant (Ph.D.)</span><span lang="tr">Araştırma görevlisi doktor</span></b><span><span lang="en">Department of Mathematics, Gebze Technical University. Postdoctoral research and undergraduate teaching since 2022.</span><span lang="tr">Matematik Bölümü, Gebze Teknik Üniversitesi. 2022’den beri doktora sonrası araştırma ve lisans dersleri.</span></span></div></div>
+      <div class="row"><time><span lang="en">Current</span><span lang="tr">Güncel</span></time><div><b><span lang="en">Researcher (PhD)</span><span lang="tr">Araştırmacı</span></b><span><span lang="en">Department of Mathematics, Gebze Technical University. Postdoctoral research and undergraduate teaching since 2022.</span><span lang="tr">Matematik Bölümü, Gebze Teknik Üniversitesi. 2022’den beri doktora sonrası araştırma ve lisans dersleri.</span></span></div></div>
       <div class="row"><time>2013-2022</time><div><b><span lang="en">Graduate research assistant</span><span lang="tr">Araştırma görevlisi</span></b><span><span lang="en">Department of Mathematics, Gebze Technical University</span><span lang="tr">Matematik Bölümü, Gebze Teknik Üniversitesi</span></span></div></div>
       <div class="row"><time>2011-2013</time><div><b><span lang="en">Graduate research assistant</span><span lang="tr">Araştırma görevlisi</span></b><span><span lang="en">Department of Mathematics, Bilkent University</span><span lang="tr">Matematik Bölümü, Bilkent Üniversitesi</span></span></div></div>
     </section>

@@ -73,8 +73,9 @@ def home_head(source, language, paths):
         description = "Dr. Yasemin Büyükçolak, çizge kuramı ve kombinatorik çalışan matematikçi. Araştırmaları, yayınları, projeleri, dersleri ve özgeçmişi."
         head = re.sub(r'(<meta (?:name="description"|property="og:description") content=")[^"]+',
                       lambda match: match[1] + escape(description, quote=True), head)
-        head = head.replace("Dr. Yasemin Büyükçolak · Mathematician, Graph Theory",
-                            "Dr. Yasemin Büyükçolak · Matematikçi, Çizge Kuramı")
+        head = head.replace("Dr. Yasemin Büyükçolak · Researcher (PhD), Graph Theory",
+                            "Dr. Yasemin Büyükçolak · Araştırmacı, Çizge Kuramı")
+        head = head.replace('"jobTitle":"Researcher (PhD)"', '"jobTitle":"Araştırmacı"')
     return head
 
 
