@@ -48,7 +48,9 @@ a{color:var(--acc);text-underline-offset:3px}
 .wrap{max-width:var(--content-width);margin:0 auto;padding-inline:var(--gutter)}
 html[data-lang=en] [lang=tr],html[data-lang=tr] [lang=en]{display:none!important}
 .js .view{display:none}.js .view.on{display:block}
-:focus-visible{outline:2px solid var(--c2);outline-offset:2px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.nav :focus-visible,.hero :focus-visible{outline-color:var(--c2)}
+.nav .lang a[aria-current=page]:focus-visible{outline-color:var(--plum)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -458,7 +460,7 @@ h3{font-size:27px;margin:36px 0 10px}
       <li><span class="y">2025</span><div>
         <b>Properly colored Hamiltonian paths in 2-edge-colored complete bipartite graphs</b>
         <span class="a">Y. Büyükçolak</span>
-        <span class="v">International Conference on Mathematics and Computers with Applications (MCWA) · <span lang="en">16–18 July 2025, Marmara University, Istanbul · Online presentation</span><span lang="tr">16–18 Temmuz 2025, Marmara Üniversitesi, İstanbul · Çevrimiçi sunum</span> · <a href="https://drive.google.com/file/d/1CeKrn6SpfCN8onKMkfjxlCjOeefc1-x_/view?usp=sharing#page=322"><span lang="en">Abstract book, p. 306</span><span lang="tr">Özet kitabı, s. 306</span></a></span>
+        <span class="v">International Conference on Mathematics and Computers with Applications (MCWA) · <span lang="en">16–18 July 2025, Marmara University, Istanbul · Online presentation</span><span lang="tr">16–18 Temmuz 2025, Marmara Üniversitesi, İstanbul · Çevrimiçi sunum</span> · <a href="https://yaseminbuyukcolak.com/assets/mcwa-2025-abstract-book.pdf#page=322"><span lang="en">Abstract book, p. 306</span><span lang="tr">Özet kitabı, s. 306</span></a></span>
       </div></li>
       <li><span class="y">2025</span><div>
         <b>Kenar renkli iki parçalı tam çizgelerde bazı özel koşullar altında düzgün renklendirilmiş Hamilton yolu bulma</b>
@@ -484,7 +486,7 @@ h3{font-size:27px;margin:36px 0 10px}
         <span class="v">3rd İstanbul Design Theory, Graph Theory and Combinatorics Workshop, İstanbul · <a href="https://web.archive.org/web/20160616202406id_/http://home.ku.edu.tr/~eyazici/Research/Design2016/conference-program.htm"><span lang="en">Workshop programme</span><span lang="tr">Çalıştay programı</span></a></span>
       </div></li>
       <li><span class="y">2015</span><div><b>Extension of Dirac’s theorem on Hamiltonicity</b><span class="a">Y. Büyükçolak</span>
-        <span class="v">Workshop on Graph Theory and Its Applications V · <span lang="en">27 November, İstanbul Center for Mathematical Sciences</span><span lang="tr">27 Kasım, İstanbul Matematiksel Bilimler Merkezi</span> · <a href="https://its.yasar.edu.tr/wp-content/uploads/2015/12/Program-_-Workshop-on-Graph-Theory-and-Its-Applications-V.pdf#page=1"><span lang="en">Programme</span><span lang="tr">Program</span></a></span>
+        <span class="v">Workshop on Graph Theory and Its Applications V · <span lang="en">27 November, İstanbul Center for Mathematical Sciences</span><span lang="tr">27 Kasım, İstanbul Matematiksel Bilimler Merkezi</span> · <a href="https://tmd.org.tr/wp-content/uploads/2017/07/TMD-2016-faaliyet-raporu.pdf#page=31"><span lang="en">Programme</span><span lang="tr">Program</span></a></span>
       </div></li>
       <li><span class="y">2015</span><div><b>Extension of Dirac's theorem on Hamiltonicity</b><span class="a">Y. Büyükçolak, D. Gözüpek, S. Özkan</span><span class="v">13th Cologne-Twente Workshop on Graphs and Combinatorial Optimization (CTW), İstanbul, 149–152 · <a href="https://bilmuh.gtu.edu.tr/~dgozupek/Gozupek_CTW15_Hamiltonian.pdf#page=1">PDF</a></span>
         <span class="funding"><span lang="en">Funding</span><span lang="tr">Destek</span> · <a href="#project-113E567">TÜBİTAK 3501 · 113E567</a></span>
@@ -560,7 +562,7 @@ h3{font-size:27px;margin:36px 0 10px}
         <ul>
           <li>
             <a href="https://doi.org/10.15672/hujms.1797958">Properly colored Hamiltonian paths in 2-edge-colored complete bipartite graphs</a> <span class="kind">· <em>Hacettepe Journal of Mathematics and Statistics</em></span>
-            <span class="related"><a href="https://drive.google.com/file/d/1CeKrn6SpfCN8onKMkfjxlCjOeefc1-x_/view?usp=sharing#page=322">MCWA 2025</a> · <span lang="en">International conference, 16–18 July 2025 · Online presentation hosted by Marmara University, Istanbul</span><span lang="tr">Uluslararası konferans, 16–18 Temmuz 2025 · Marmara Üniversitesi ev sahipliğinde çevrimiçi sunum, İstanbul</span></span>
+            <span class="related"><a href="https://yaseminbuyukcolak.com/assets/mcwa-2025-abstract-book.pdf#page=322">MCWA 2025</a> · <span lang="en">International conference, 16–18 July 2025 · Online presentation hosted by Marmara University, Istanbul</span><span lang="tr">Uluslararası konferans, 16–18 Temmuz 2025 · Marmara Üniversitesi ev sahipliğinde çevrimiçi sunum, İstanbul</span></span>
           </li>
           <li>
             <a href="https://doi.org/10.1016/j.dam.2026.06.014">Properly colored Hamiltonian paths in edge-colored complete bipartite graphs without monochromatic and semi-monochromatic C<sub>4</sub></a> <span class="kind">· <em>Discrete Applied Mathematics</em></span>

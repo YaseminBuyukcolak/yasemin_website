@@ -45,7 +45,9 @@ a{color:var(--acc);text-underline-offset:3px}
 .wrap{max-width:var(--content-width);margin:0 auto;padding-inline:var(--gutter)}
 html[data-lang=en] [lang=tr],html[data-lang=tr] [lang=en]{display:none!important}
 .js .view{display:none}.js .view.on{display:block}
-:focus-visible{outline:2px solid var(--c2);outline-offset:2px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.nav :focus-visible,.hero :focus-visible{outline-color:var(--c2)}
+.nav .lang a[aria-current=page]:focus-visible{outline-color:var(--plum)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .nav{--nav-height:58px;position:sticky;top:0;z-index:9;background:var(--plum);background:color-mix(in srgb,var(--plum) 92%,transparent);backdrop-filter:blur(10px);color:var(--cream)}
 .nav .in{display:flex;align-items:center;gap:8px 20px;min-height:var(--nav-height);position:relative}
@@ -190,7 +192,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
         <ul>
           <li>
             <a href="https://doi.org/10.15672/hujms.1797958">Properly colored Hamiltonian paths in 2-edge-colored complete bipartite graphs</a> <span class="kind">· <em>Hacettepe Journal of Mathematics and Statistics</em></span>
-            <span class="related"><a href="https://drive.google.com/file/d/1CeKrn6SpfCN8onKMkfjxlCjOeefc1-x_/view?usp=sharing#page=322">MCWA 2025</a> · <span lang="tr">Uluslararası konferans, 16–18 Temmuz 2025 · Marmara Üniversitesi ev sahipliğinde çevrimiçi sunum, İstanbul</span></span>
+            <span class="related"><a href="https://yaseminbuyukcolak.com/assets/mcwa-2025-abstract-book.pdf#page=322">MCWA 2025</a> · <span lang="tr">Uluslararası konferans, 16–18 Temmuz 2025 · Marmara Üniversitesi ev sahipliğinde çevrimiçi sunum, İstanbul</span></span>
           </li>
           <li>
             <a href="https://doi.org/10.1016/j.dam.2026.06.014">Properly colored Hamiltonian paths in edge-colored complete bipartite graphs without monochromatic and semi-monochromatic C<sub>4</sub></a> <span class="kind">· <em>Discrete Applied Mathematics</em></span>
