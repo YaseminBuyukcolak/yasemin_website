@@ -314,7 +314,7 @@ def blog_index(language):
         "tr": "Doktorada çalıştığım eşleme sorularından güncel projelerime uzanan araştırma notları. Neye baktığımızı, neler bulduğumuzu ve makaleleri nerede okuyabileceğinizi burada anlatıyorum.",
     }[language]
     cards = [f'<p class="blog-intro">{escape(intro)}</p>']
-    for key, post in ARTICLES.items():
+    for key, post in reversed(ARTICLES.items()):
         copy = getattr(post, language)
         href = page_href(key, language, root_prefix("blog", language))
         cards.append(f"""<article class="blog-card" id="{key}">

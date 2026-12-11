@@ -1,4 +1,4 @@
-"""Bilingual research notes, ordered by the period of the work they describe."""
+"""Bilingual research notes, stored from the earliest research period to the latest."""
 
 from typing import NamedTuple
 
@@ -26,7 +26,7 @@ ARTICLES = {
             "Three papers from my PhD research explore how different choices of edges can lead to matchings of the same size.",
             "Doctoral research · 2013–2022",
             """
-<p>My PhD at Gebze Technical University began with a question about matchings. Pick edges one at a time, making sure no two share an endpoint. When you run out of edges you can add, does the size of your matching depend on which edge you picked first? In an <em>equimatchable graph</em>, every way of reaching that stopping point gives you a largest possible matching. I explored variations on this question with Didem Gözüpek and Sibel Özkan.</p>
+<p>My PhD at Gebze Technical University began with a question about matchings. Pick edges one at a time, making sure no two share an endpoint. When you run out of edges you can add, does the size of your matching depend on which edge you picked first? In an <em>equimatchable graph</em>, every way of reaching that stopping point gives you a largest possible matching. We explored variations on this question in three papers.</p>
 <h2>Equimatchable graphs without triangles</h2>
 <p>What can we say about the whole graph if it has no triangles? In <a href="https://doi.org/10.1002/jgt.22750">Triangle-Free Equimatchable Graphs</a>, we describe the families that have the equimatchable property. The paper shows how a rule about choosing edges constrains the shape of the whole graph.</p>
 <h2>Equimatchable bipartite graphs</h2>
@@ -42,7 +42,7 @@ ARTICLES = {
             "Doktora çalışmalarımdan çıkan üç makalede, farklı kenar seçimlerinin ne zaman aynı büyüklükte eşlemeler verdiğine baktım.",
             "Doktora çalışmaları · 2013–2022",
             """
-<p>Gebze Teknik Üniversitesi’ndeki doktora çalışmamda işe bir eşleme sorusuyla başladım. Ortak uçları olmayan kenarları birer birer seçtiğimizi düşünelim. Ekleyebileceğimiz kenar kalmadığında, elde ettiğimiz eşlemenin büyüklüğü ilk hangi kenarı seçtiğimize bağlı mı? <em>Equimatchable</em> çizgelerde hangi kenarla başlarsak başlayalım, ekleme yapamadığımız noktada mümkün olan en büyük eşlemelerden birine ulaşırız. Didem Gözüpek ve Sibel Özkan’la bu sorunun farklı biçimlerine baktık.</p>
+<p>Gebze Teknik Üniversitesi’ndeki doktora çalışmamda işe bir eşleme sorusuyla başladım. Ortak uçları olmayan kenarları birer birer seçtiğimizi düşünelim. Ekleyebileceğimiz kenar kalmadığında, elde ettiğimiz eşlemenin büyüklüğü ilk hangi kenarı seçtiğimize bağlı mı? <em>Equimatchable</em> çizgelerde hangi kenarla başlarsak başlayalım, ekleme yapamadığımız noktada mümkün olan en büyük eşlemelerden birine ulaşırız. Bu sorunun farklı biçimlerini üç makalede inceledik.</p>
 <h2>Üçgensiz çizgelerde eşlemeler</h2>
 <p>Bir çizgede üçgen olmaması, eşlemeler hakkında bize ne söyler? <a href="https://doi.org/10.1002/jgt.22750">Triangle-Free Equimatchable Graphs</a> makalemizde bu özelliğe sahip üçgensiz çizge ailelerini belirledik. Kenarları seçerken koyduğumuz bir kuralın, çizgenin bütün yapısını nasıl sınırlandırdığını bu çalışmada görebilirsiniz.</p>
 <h2>İki parçalı çizgelerde eşlemeler</h2>
@@ -66,7 +66,7 @@ ARTICLES = {
 <h2>What we found</h2>
 <ul>
   <li>In <a href="https://doi.org/10.15672/hujms.1797958">Properly Colored Hamiltonian Paths in 2-Edge-Colored Complete Bipartite Graphs</a>, I give a way to decide whether such a path exists and to find it when it does, for two colors and two groups of equal size.</li>
-  <li>In <a href="https://doi.org/10.1016/j.dam.2026.06.014">our Discrete Applied Mathematics paper</a>, Fatih Yetgin and I show that excluding certain color patterns on four vertices is enough to guarantee a path in the balanced case. The paper also gives an algorithm to find one.</li>
+  <li>In <a href="https://doi.org/10.1016/j.dam.2026.06.014">our Discrete Applied Mathematics paper</a>, we show that excluding certain color patterns on four vertices is enough to guarantee a path in the balanced case. The paper also gives an algorithm to find one.</li>
   <li>In <a href="https://arxiv.org/abs/2611.38955">our arXiv preprint on edge-colored complete bipartite graphs</a>, we give examples showing how a conjecture can fail with just three colors. We also identify a class of colorings where the proposed criterion still works.</li>
 </ul>
 """,
@@ -82,7 +82,7 @@ ARTICLES = {
 <h2>Neler bulduk?</h2>
 <ul>
   <li><a href="https://doi.org/10.15672/hujms.1797958">Properly Colored Hamiltonian Paths in 2-Edge-Colored Complete Bipartite Graphs</a> makalemde, gruplar eşit büyüklükte ve kenarlar iki renkle boyanmışken böyle bir yol olup olmadığını belirleyen ve varsa yolu bulan bir yöntem veriyorum.</li>
-  <li><a href="https://doi.org/10.1016/j.dam.2026.06.014">Discrete Applied Mathematics makalemizde</a> Fatih Yetgin’le, iki grup eşit büyüklükteyken dört köşe üzerindeki bazı renk desenlerinin bulunmamasının düzgün renklendirilmiş bir Hamilton yolunu garanti ettiğini gösteriyoruz. Yolu bulan bir algoritma da veriyoruz.</li>
+  <li><a href="https://doi.org/10.1016/j.dam.2026.06.014">Discrete Applied Mathematics makalemizde</a> iki grup eşit büyüklükteyken dört köşe üzerindeki bazı renk desenlerinin bulunmamasının düzgün renklendirilmiş bir Hamilton yolunu garanti ettiğini gösteriyoruz. Yolu bulan bir algoritma da veriyoruz.</li>
   <li><a href="https://arxiv.org/abs/2611.38955">Kenar renkli tam iki parçalı çizgeler üzerine arXiv ön baskımızda</a>, üç rengin bile bir sanıya karşı örnek vermeye yettiğini gösteriyoruz. Sanıdaki ölçütün hangi renklendirmelerde işe yaradığını da inceliyoruz.</li>
 </ul>
 """,
@@ -100,8 +100,8 @@ ARTICLES = {
 <h2>Three questions we’ve worked on</h2>
 <ul>
   <li>In <a href="https://arxiv.org/abs/2512.12231v2">Well-VE-Dominated Graphs</a>, I ask when every selection that covers all edges and contains no redundant vertex has the same size. The preprint describes some of the structures that make this possible.</li>
-  <li>In <a href="https://arxiv.org/abs/2612.08962">Girth Bounds for Well-ve-Covered Graphs</a>, Kirsti Kuenzel and I study a related property with the extra condition that the chosen vertices are pairwise nonadjacent. We ask how long the shortest cycle in such a graph can be.</li>
-  <li>In <a href="https://arxiv.org/abs/2611.39474"><i>K</i><sub>1,2</sub>-Isolation in Triangle-Free Cubic Graphs</a>, Fatih Yetgin and I study graphs with no triangles and three neighbours per vertex. We give tight bounds on how many vertices we need to choose so that after removing them and their neighbours, only isolated vertices and isolated edges remain.</li>
+  <li>In <a href="https://arxiv.org/abs/2612.08962">Girth Bounds for Well-ve-Covered Graphs</a>, we study a related property with the extra condition that the chosen vertices are pairwise nonadjacent. We ask how long the shortest cycle in such a graph can be.</li>
+  <li>In <a href="https://arxiv.org/abs/2611.39474"><i>K</i><sub>1,2</sub>-Isolation in Triangle-Free Cubic Graphs</a>, we study graphs with no triangles and three neighbours per vertex. We give tight bounds on how many vertices we need to choose so that after removing them and their neighbours, only isolated vertices and isolated edges remain.</li>
 </ul>
 <p>All three are available as arXiv preprints. They offer different ways into the project, depending on whether you’re curious about equal-sized choices, cycles or what survives after a deletion.</p>
 """,
@@ -116,8 +116,8 @@ ARTICLES = {
 <h2>Üzerinde çalıştığımız üç soru</h2>
 <ul>
   <li><a href="https://arxiv.org/abs/2512.12231v2">Well-VE-Dominated Graphs</a> ön baskımda, bütün kenarlara erişen ve içinde gereksiz köşe bulunmayan her seçimin ne zaman aynı büyüklükte olduğunu soruyorum. Bu özelliğe sahip çizgelerin yapısına dair sonuçları çalışmada bulabilirsiniz.</li>
-  <li><a href="https://arxiv.org/abs/2612.08962">Girth Bounds for Well-ve-Covered Graphs</a> ön baskımızda Kirsti Kuenzel’le buna yakın bir soruya bakıyoruz. Seçilen köşelerin birbirine komşu olmaması koşulunu ekliyoruz. Böyle çizgelerde en kısa döngü ne kadar uzun olabilir?</li>
-  <li><a href="https://arxiv.org/abs/2611.39474"><i>K</i><sub>1,2</sub>-Isolation in Triangle-Free Cubic Graphs</a> ön baskımızda Fatih Yetgin’le, üçgen içermeyen ve her köşenin üç komşusu olduğu çizgeleri inceliyoruz. Seçilen köşeleri komşularıyla birlikte sildiğimizde yalnızca tek başına kalan köşeler ve kenarlar görmek için kaç köşe seçmemiz gerektiğine ilişkin keskin sınırlar veriyoruz.</li>
+  <li><a href="https://arxiv.org/abs/2612.08962">Girth Bounds for Well-ve-Covered Graphs</a> ön baskımızda buna yakın bir soruya bakıyoruz. Seçilen köşelerin birbirine komşu olmaması koşulunu ekliyoruz. Böyle çizgelerde en kısa döngü ne kadar uzun olabilir?</li>
+  <li><a href="https://arxiv.org/abs/2611.39474"><i>K</i><sub>1,2</sub>-Isolation in Triangle-Free Cubic Graphs</a> ön baskımızda üçgen içermeyen ve her köşenin üç komşusu olduğu çizgeleri inceliyoruz. Seçilen köşeleri komşularıyla birlikte sildiğimizde yalnızca tek başına kalan köşeler ve kenarlar görmek için kaç köşe seçmemiz gerektiğine ilişkin keskin sınırlar veriyoruz.</li>
 </ul>
 <p>Üç çalışma da arXiv’de ön baskı olarak açık. İlginizi en çok eşit büyüklükteki seçimler, döngüler ya da silme işleminden geriye kalanlar çekiyorsa okumaya oradan başlayabilirsiniz.</p>
 """,
