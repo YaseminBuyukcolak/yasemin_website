@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Blog | Dr. Yasemin Büyükçolak</title>
-<meta name="description" content="Dr. Yasemin Büyükçolak’ın çizge kuramı, köşe–kenar baskınlığı, yalıtım ve çatışmasız renklendirme üzerine araştırma notları.">
+<meta name="description" content="Dr. Yasemin Büyükçolak’ın eşlemeler, düzgün renklendirilmiş Hamilton yolları, köşe–kenar baskınlığı ve çatışmasız renklendirme üzerine blog yazıları.">
 <meta name="author" content="Yasemin Büyükçolak">
 <meta name="theme-color" content="#2a1228">
 <link rel="canonical" href="https://yaseminbuyukcolak.com/tr/blog/">
@@ -16,7 +16,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Yasemin Büyükçolak">
 <meta property="og:title" content="Blog | Dr. Yasemin Büyükçolak">
-<meta property="og:description" content="Dr. Yasemin Büyükçolak’ın çizge kuramı, köşe–kenar baskınlığı, yalıtım ve çatışmasız renklendirme üzerine araştırma notları.">
+<meta property="og:description" content="Dr. Yasemin Büyükçolak’ın eşlemeler, düzgün renklendirilmiş Hamilton yolları, köşe–kenar baskınlığı ve çatışmasız renklendirme üzerine blog yazıları.">
 <meta property="og:url" content="https://yaseminbuyukcolak.com/tr/blog/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -81,30 +81,19 @@ html[data-lang=en] [lang=tr],html[data-lang=tr] [lang=en]{display:none!important
   .links.is-open{grid-template-columns:repeat(4,minmax(0,1fr))}
   .links a{padding-inline:8px;white-space:normal}
 }
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
-.filters button{font:500 15px Figtree,sans-serif;min-height:44px;padding:0 18px;border:1px solid var(--rule);border-radius:22px;background:transparent;color:var(--soft);cursor:pointer}
-.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
-.list li{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:2px 18px;padding:16px 0;border-bottom:1px solid var(--rule)}
-.list .y{font:400 22px "Instrument Serif",Georgia,serif;color:var(--acc);font-variant-numeric:tabular-nums}
-.list b{font-weight:600;font-size:17.5px;line-height:1.35;display:block}
-.list .a{display:block;font-size:15.5px}
-.list .v{display:block;color:var(--soft);font-size:15.5px}
-.list .funding{display:block;color:var(--soft);font-size:14px;margin-top:4px}
-.tag{font-size:12.5px;font-weight:600;padding:2px 9px;border-radius:10px;background:var(--tint);color:var(--ink);white-space:nowrap;margin-left:6px}
-@media(max-width:520px){.list li{grid-template-columns:minmax(0,1fr)}}
-.post{border-top:1px solid var(--rule);padding:26px 0;max-width:820px}
-.post:last-of-type{border-bottom:1px solid var(--rule)}
-.pm{display:flex;align-items:center;gap:6px;font-size:14.5px;color:var(--acc);font-weight:500}
-.post h2{margin:8px 0 10px;font-size:clamp(26px,3vw,33px);line-height:1.12}
-.post h2 a{color:var(--ink);text-decoration:none}
-.post h2 a:hover{color:var(--acc)}
-.pl p{margin:0;font-size:18px}
-.pb p{margin:14px 0 0;color:var(--ink)}
-.post summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;min-height:44px;margin-top:8px;font-weight:600;font-size:15px;color:var(--acc)}
-.post summary::-webkit-details-marker{display:none}
-.post summary::after{content:"+";margin-left:8px;font-size:18px}
-.post details[open] summary::after{content:"–"}
+.blog-intro,.blog-card,.blog-article{max-width:48rem}
+.blog-intro{font-size:19px;margin:0 0 22px}
+.blog-card{border-top:1px solid var(--rule);padding:22px 0;scroll-margin-top:75px}
+.blog-card:last-child{border-bottom:1px solid var(--rule)}
+.blog-card h2{margin:5px 0 7px;line-height:1.1}
+.blog-card h2 a{color:var(--ink);text-decoration-color:var(--rule)}
+.blog-card h2 a:hover{text-decoration-color:var(--acc);color:var(--acc)}
+.blog-card p,.blog-byline{margin:0;color:var(--soft)}
+.blog-card .blog-period,.blog-article .blog-period{color:var(--acc);font-weight:600;font-size:15px}
+.article-heading h1{font-size:clamp(38px,5.6vw,74px);line-height:1.03;max-width:940px;overflow-wrap:anywhere}
+.blog-article h2{margin-top:30px}
+.blog-article ul{padding-inline-start:24px}
+.blog-article li+li{margin-top:12px}
 .section-heading{background:radial-gradient(120% 130% at 90% 100%,#7a2440 0%,#4a1a3a 40%,var(--plum) 78%);color:var(--cream);padding:clamp(32px,7vw,76px) 0}
 .section-heading h1{font-size:clamp(41px,7vw,84px);line-height:1}
 .section-entry{padding-block:clamp(27px,4vw,52px)}
@@ -153,19 +142,27 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 <main>
 <header class="section-heading"><div class="wrap"><h1>Blog</h1></div></header>
 <section class="section-entry on" id="v-blog"><div class="wrap">
-<p class="sub"><span lang="tr">Süren projeler üzerine kısa araştırma notları.</span></p>
-  <article class="post" id="post-partial-conflict-free-colouring">
-    <div class="pm"><time datetime="2026-12-08"><span lang="tr">8 Aralık 2026</span></time><span class="tag"><span lang="tr">Araştırma</span></span></div>
-    <h2><a href="#post-partial-conflict-free-colouring"><span lang="tr">Konveks iki parçalı çizgelerde kısmi çatışmasız açık komşuluk renklendirmesi</span></a></h2>
-    <div class="pl"><p lang="tr">TÜBİTAK 1002 projemin (126F399) başlangıç tarihi 15 Aralık 2026. Konusu kısmi çatışmasız açık komşuluk renklendirmesi.</p></div>
-    <div class="pb"><p lang="tr">Bir G çizgesinin çatışmasız açık komşuluk (CFON) renklendirmesi, her v köşesinin açık komşuluğu N(v) içinde tam olarak bir kez görünen bir renk bulunacak biçimde V(G)'nin renklendirilmesidir; gereken en az renk sayısı CFON kromatik sayısı χ<sub>ON</sub>(G)'dir. Kısmi sürümde (CFON*) köşelerin yalnızca bir alt kümesi renklendirilir ve karşılık gelen parametre χ*<sub>ON</sub>(G)'dir.</p></div>
-  </article>
-  <article class="post" id="post-vertex-edge-domination-and-isolation">
-    <div class="pm"><time datetime="2026-08-15"><span lang="tr">15 Ağustos 2026</span></time><span class="tag"><span lang="tr">Araştırma</span></span></div>
-    <h2><a href="#post-vertex-edge-domination-and-isolation"><span lang="tr">Çizgelerde köşe–kenar baskınlık ve yalıtım</span></a></h2>
-    <div class="pl"><p lang="tr">TÜBİTAK 3501 Kariyer projem (126F284, 2026–2029), çizgelerde köşe–kenar baskınlığın ve yalıtımın yapısal ve algoritmik incelemesidir.</p></div>
-    <div class="pb"><p lang="tr">G'nin her kenarı N[S] içindeki bir köşeye değiyorsa S ⊆ V(G) bir köşe–kenar baskın kümedir; böyle bir kümenin en küçük büyüklüğü ve-baskınlık sayısı γ<sub>ve</sub>(G)'dir. Bir F çizge ailesi için, G − N[S] içinde F'nin hiçbir elemanının kopyası yoksa S F-yalıtan kümedir ve ι(G, F) F-yalıtım sayısıdır. Bütün minimal ve-baskın kümeleri aynı kardinalitede olan çizgeye well-ve-dominated, bu koşul bağımsız olanlar için sağlanıyorsa well-ve-covered denir.</p><p lang="tr"><strong>Şimdiye kadarki sonuçlar.</strong> <a href="https://arxiv.org/abs/2512.12231">Well-ve-dominated graphs</a>; <a href="https://arxiv.org/abs/2612.08962">Girth bounds for well-ve-covered graphs</a> (K. Kuenzel ile); <a href="https://arxiv.org/abs/2611.39474">K<sub>1,2</sub>-isolation in triangle-free cubic graphs</a> (F. Yetgin ile). Baskınlık ya da yalıtım üzerine çalışıyorsanız <a href="../../tr/#contact">bana yazın</a>.</p></div>
-  </article>
+<p class="blog-intro">Doktorada çalıştığım eşleme sorularından güncel projelerime uzanan araştırma notları. Neye baktığımızı, neler bulduğumuzu ve makaleleri nerede okuyabileceğinizi burada anlatıyorum.</p>
+<article class="blog-card" id="post-phd-graph-matchings">
+  <p class="blog-period">Doktora çalışmaları · 2013–2022</p>
+  <h2><a href="../../tr/blog/doktora-eslemeler-iyi-induklenmis-cizgeler/">Doktora çalışmalarımda eşlemeler ve iyi indüklenmiş çizgeler</a></h2>
+  <p>Doktora çalışmalarımdan çıkan üç makalede, farklı kenar seçimlerinin ne zaman aynı büyüklükte eşlemeler verdiğine baktım.</p>
+</article>
+<article class="blog-card" id="post-properly-colored-hamiltonian-paths">
+  <p class="blog-period">TÜBİTAK 1002 · 2025–2026</p>
+  <h2><a href="../../tr/blog/duzgun-renklendirilmis-hamilton-yollari/">Kenar renkli çizgelerde düzgün renklendirilmiş Hamilton yolları</a></h2>
+  <p>Tamamlanan TÜBİTAK 1002 projemde, her köşeden bir kez geçen ve art arda farklı renklerde kenarlar kullanan yolları araştırdık.</p>
+</article>
+<article class="blog-card" id="post-vertex-edge-domination-and-isolation">
+  <p class="blog-period">TÜBİTAK 3501 · 2026–2029</p>
+  <h2><a href="../../tr/blog/kose-kenar-baskinligi-ve-yalitim/">Çizgelerde köşe–kenar baskınlığı ve yalıtım</a></h2>
+  <p>TÜBİTAK 3501 projemde, az sayıda köşe seçerek hangi kenarlara erişebildiğimizi ve çizgede hangi yapıların kaldığını araştırıyorum.</p>
+</article>
+<article class="blog-card" id="post-partial-conflict-free-colouring">
+  <p class="blog-period">TÜBİTAK 1002 · Başlangıç 15 Aralık 2026</p>
+  <h2><a href="../../tr/blog/kismi-catismasiz-acik-komsuluk-renklendirmesi/">Kısmi çatışmasız açık komşuluk renklendirmesine giriş</a></h2>
+  <p>Bazı köşeler boyanmadan kaldığında bile her köşeye ayırt edilebilir bir komşu bulma fikri, TÜBİTAK 1002 projemin çıkış noktası.</p>
+</article>
 </div></section>
 </main>
 <footer><div class="wrap"><span>© Yasemin Büyükçolak</span><span>Çizge kuramı ve kombinatorik</span></div></footer>
